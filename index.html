@@ -8,13 +8,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Equipo CAT">
 <meta name="theme-color" content="#1a2340">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%233d6fa0%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EJS%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%23586ce5%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2236%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EJS%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
 :root{
-  --impulsa:#5b9bd5; --impulsa-lt:#eaf4fb; --impulsa-md:#47799f;
+  --impulsa:#586ce5; --impulsa-lt:#eef1fd; --impulsa-md:#4355c7;
+  --js-teal:#19877a; --js-blue:#2d5d8c; --js-amber:#c98a36; --js-cyan:#38e0c8; --js-navy:#13182e;
   --elite:#4a537d; --conecta:#b688ea; --avanza:#00cd94; --avanza-lt:#e0fdf4; --avanza-md:#00a578;
   --save:#f39c12; --save-lt:#fef3cd;
   --danger:#e74c3c; --danger-lt:#fdeaea;
@@ -526,6 +527,139 @@ button,input,select,textarea{font-family:inherit;}
   .sc-action{position:static;margin-top:10px;align-self:flex-start;}
   .user-badge .ub-name{display:none;}
 }
+
+/* ── Fondo Mesh Gradient animado (4 colores planes JS: teal, violeta, azul y ámbar) ── */
+@keyframes jsMeshMove {
+  0% {
+    background-position: 0% 15%, 100% 10%, 15% 100%, 85% 90%, 50% 50%;
+    background-size: 135% 135%, 135% 135%, 120% 120%, 140% 140%, 100% 100%;
+  }
+  33% {
+    background-position: 65% 25%, 25% 20%, 35% 85%, 20% 60%, 50% 50%;
+    background-size: 150% 150%, 145% 145%, 130% 130%, 130% 130%, 100% 100%;
+  }
+  66% {
+    background-position: 95% 20%, 10% 35%, 10% 95%, 75% 75%, 50% 50%;
+    background-size: 140% 140%, 155% 155%, 135% 135%, 145% 145%, 100% 100%;
+  }
+  100% {
+    background-position: 0% 15%, 100% 10%, 15% 100%, 85% 90%, 50% 50%;
+    background-size: 135% 135%, 135% 135%, 120% 120%, 140% 140%, 100% 100%;
+  }
+}
+
+#gate,
+.sidebar,
+.home-hero,
+.tmo-big {
+  background-color: #1c2846 !important;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(25, 148, 134, 0.92) 0%, rgba(25, 148, 134, 0) 52%),
+    radial-gradient(circle at 84% 24%, rgba(92, 68, 168, 0.92) 0%, rgba(92, 68, 168, 0) 54%),
+    radial-gradient(circle at 14% 92%, rgba(196, 134, 58, 0.68) 0%, rgba(196, 134, 58, 0) 46%),
+    radial-gradient(circle at 75% 85%, rgba(36, 86, 138, 0.88) 0%, rgba(36, 86, 138, 0) 58%),
+    linear-gradient(135deg, #1b3854 0%, #2b3263 50%, #1a2440 100%) !important;
+  background-repeat: no-repeat !important;
+  animation: jsMeshMove 12s ease-in-out infinite !important;
+}
+
+/* ── Botón Ingresar con borde animado tipo Snake ── */
+@keyframes snakeSpin {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.gate-snake {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+  padding: 2px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(10, 15, 35, .28);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.gate-snake::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  height: 750%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 235deg,
+    rgba(56, 224, 200, 0.55) 280deg,
+    #ffffff 330deg,
+    rgba(88, 108, 229, 0.85) 355deg,
+    transparent 360deg
+  );
+  animation: snakeSpin 2.8s linear infinite;
+  z-index: 0;
+}
+
+.gate-snake span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  background: #10162d;
+  color: #fff;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  transition: background .2s ease;
+}
+
+.gate-snake:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(25, 148, 134, .32);
+}
+
+.gate-snake:hover span {
+  background: #161f3d;
+}
+
+/* ── MODO LITE (Optimizado para Home Office) ── */
+body.lite-mode, body.lite-mode * {
+  animation: none !important;
+  transition: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+body.lite-mode {
+  background: #e9edf5 !important;
+}
+body.lite-mode #gate,
+body.lite-mode .sidebar,
+body.lite-mode .home-hero,
+body.lite-mode .tmo-big {
+  background: #1a2340 !important;
+  background-image: none !important;
+}
+body.lite-mode .gate-snake::before {
+  display: none !important;
+}
+body.lite-mode .gate-snake {
+  background: #1a2340 !important;
+  border: 1.5px solid #19877a !important;
+}
+body.lite-mode #btn-lite {
+  background: #eaf9f3 !important;
+  color: #00966d !important;
+  border-color: #00cd94 !important;
+}
 </style>
 </head>
 <body>
@@ -533,12 +667,19 @@ button,input,select,textarea{font-family:inherit;}
 <!-- ACCESO -->
 <div id="gate">
   <div class="gate-box">
-    <div class="lb-logo">JS</div>
+    <div style="display:flex;justify-content:center;align-items:center;margin:0 auto 12px;">
+      <img src="https://jerarquicos.com/wp-content/uploads/2024/01/jerarquicos-logo.svg" alt="Jerárquicos Salud" style="height:36px;max-width:190px;width:auto;object-fit:contain;">
+    </div>
     <h2>Equipo CAT</h2>
     <div class="lb-sub">Jerárquicos Salud · Centro de Atención Telefónica</div>
     <input id="g-u" placeholder="Usuario" autocomplete="username">
     <input id="g-p" type="password" placeholder="Contraseña" autocomplete="current-password">
-    <button class="btn primary" onclick="gateLogin()">Ingresar</button>
+    <button class="gate-snake" onclick="gateLogin()"><span>Ingresar →</span></button>
+    <div style="margin-top:10px;">
+      <button type="button" onclick="toggleLiteMode()" style="background:var(--bg);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit;">
+        ⚡ <span id="gate-lite-txt">Activar Modo Lite (Home Office)</span>
+      </button>
+    </div>
     <div class="gate-err" id="g-err"></div>
   </div>
 </div>
@@ -565,7 +706,7 @@ button,input,select,textarea{font-family:inherit;}
 <div class="app-wrapper">
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <div class="sb-logo">JS</div>
+      <img src="https://jerarquicos.com/wp-content/uploads/2024/01/jerarquicos-logo.svg" alt="Jerárquicos Salud" style="height:26px;max-width:150px;width:auto;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:8px;display:block;">
       <div class="sb-title">Equipo CAT</div>
       <div class="sb-sub">CAT · Jerárquicos Salud</div>
     </div>
@@ -593,6 +734,7 @@ button,input,select,textarea{font-family:inherit;}
         <div class="tb-sub">Equipo CAT</div>
       </div>
       <div class="tb-right">
+        <button class="btn ghost" id="btn-lite" onclick="toggleLiteMode()" title="Desactiva animaciones, desenfoques y sincronización en vivo para ahorrar VPN">⚡ <span id="lite-lbl" class="bs-txt">Modo Lite</span></button>
         <button class="btn btn-save" onclick="manualSave()" title="Guardar y verificar que todo quedó en el servidor (Ctrl+S)" style="background:var(--avanza);border-color:var(--avanza);color:#fff">💾 <span class="bs-txt">Guardar</span></button>
         <span class="save-state" id="save-state" title="Estado de guardado"><span id="ss-ico">✓</span><span class="ss-txt" id="ss-txt">Todo guardado</span></span>
         <button class="btn icon ghost" title="Modo oscuro" onclick="toggleTheme()">🌓</button>
@@ -1063,19 +1205,40 @@ async function loadBase(){
   S.personas = p.data;
 }
 
-let channel = null;
+let channel = null, pollTimer = null, visBound = false;
+function isLiteMode(){ return document.body.classList.contains('lite-mode'); }
 function subscribeRealtime(){
+  if (channel){ sb.removeChannel(channel); channel = null; }
+  if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+  if (!visBound){
+    visBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden){ tmCommitFocused(); return; }
+      if (isLiteMode()) return;
+      if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true);
+    });
+  }
+  if (isLiteMode()){
+    setLive(false, 'Modo Lite (ahorro VPN)');
+    pollTimer = setInterval(() => {
+      if (document.hidden) return;
+      if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true);
+    }, 180000); // cada 3 min en Home Office
+    return;
+  }
   channel = sb.channel('equipo_cat_live')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sj_llamados' }, () => { if (LL.data) loadLL(true); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'cat_novedades' }, () => { if (NV.data) loadNV(true); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'cat_tmo' }, p => tmRemote(p))
     .subscribe(status => setLive(status === 'SUBSCRIBED'));
-  setInterval(() => { if (document.hidden) return; if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true); }, 60000); // respaldo por si se corta el tiempo real
-  document.addEventListener('visibilitychange', () => { if (document.hidden){ tmCommitFocused(); return; } if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true); });
+  pollTimer = setInterval(() => {
+    if (document.hidden) return;
+    if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true);
+  }, 60000);
 }
-function setLive(on){
+function setLive(on, customTxt){
   document.getElementById('live-dot').classList.toggle('off', !on);
-  document.getElementById('live-txt').textContent = on ? 'En vivo' : 'Reconectando…';
+  document.getElementById('live-txt').textContent = customTxt || (on ? 'En vivo' : 'Reconectando…');
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2084,6 +2247,7 @@ function tmPendSet(o){ try { localStorage.setItem('cat_tmo_pend', JSON.stringify
 function tmApplyPending(){ const p = tmPendGet(); Object.values(p).forEach(x => { const r = TM.data.find(y => y.mes === x.mes && y.colaborador === x.colaborador); if (r) Object.assign(r, x.patch); else TM.data.push({ mes: x.mes, colaborador: x.colaborador, tarea: 'Atención telefónica', toma_tmo: true, ...x.patch, _pend: true }); }); }
 // mientras escribís: a los 1,2 s sin tocar nada, si el valor es válido se guarda solo
 function tmTypingSave(n, el){
+  if (isLiteMode()) return; // en Modo Lite guarda al salir de la celda (onchange) o con Guardar
   clearTimeout(el._t);
   el._t = setTimeout(() => { const f = el.dataset.f, v = el.value.trim();
     if (['att_s','acw_s','hold_s'].includes(f) && v && (Number.isNaN(parseT(v)) || !/^\d{1,2}[:.]\d{2}$|^\d{3,4}$/.test(v))) return; // todavía incompleto
@@ -2318,7 +2482,37 @@ function renderHome(){
 // INICIO
 // ═══════════════════════════════════════════════════════════════
 document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-ll','m-lladd','m-alert','m-nv','m-paste'].forEach(closeModal); });
-setInterval(() => { if (S.view === 'inicio') renderHome(); }, 60000);
+let uiTick = 0;
+setInterval(() => {
+  uiTick++;
+  if (isLiteMode() && uiTick % 3 !== 0) return;
+  if (S.view === 'inicio') renderHome();
+}, 60000);
+
+// ═══════════════════════════════════════════════════════════════
+// MODO LITE REAL (Home Office / VPN)
+// ═══════════════════════════════════════════════════════════════
+function applyLiteMode(on, silent){
+  document.body.classList.toggle('lite-mode', on);
+  const lbl = document.getElementById('lite-lbl');
+  const gTxt = document.getElementById('gate-lite-txt');
+  if (lbl) lbl.textContent = on ? 'Lite ON' : 'Modo Lite';
+  if (gTxt) gTxt.textContent = on ? 'Modo Lite activado (Home Office)' : 'Activar Modo Lite (Home Office)';
+  if (sessionStorage.getItem('cat_gate') === '1'){
+    subscribeRealtime();
+  }
+  if (!silent){
+    toast(on ? '⚡ Modo Lite activado: menos consumo de VPN y CPU' : '✨ Modo normal restaurado (tiempo real activo)', 'ok');
+  }
+}
+function toggleLiteMode(){
+  const next = !document.body.classList.contains('lite-mode');
+  localStorage.setItem('js_lite_mode', next ? '1' : '0');
+  applyLiteMode(next, false);
+}
+if (localStorage.getItem('js_lite_mode') === '1'){
+  applyLiteMode(true, true);
+}
 if (sessionStorage.getItem('cat_gate') === '1'){ document.getElementById('gate').style.display = 'none'; afterGate(); }
 </script>
 </body>
