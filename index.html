@@ -389,7 +389,7 @@ button,input,select,textarea{font-family:inherit;}
 .tier .ti-s{font-size:10.5px;opacity:.8;}
 .tmo-rank{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
 .tr-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--white);}
-.tr-row{display:grid;grid-template-columns:30px minmax(150px,220px) minmax(0,1fr) 62px 66px 64px;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--border);cursor:pointer;font-size:12.5px;}
+.tr-row{display:grid;grid-template-columns:30px minmax(150px,220px) minmax(0,1fr) 62px 96px 64px;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--border);cursor:pointer;font-size:12.5px;}
 .tr-row:hover{background:var(--slot-hover);}
 .tr-row:last-child{border-bottom:none;}
 .tr-bar{position:relative;height:18px;display:flex;border-radius:6px;overflow:visible;}
@@ -409,7 +409,12 @@ button,input,select,textarea{font-family:inherit;}
 .ld{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%;}
 .ld th{position:sticky;top:0;z-index:2;background:var(--white);font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:9px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;}
 .ld td{padding:4px 8px;border-bottom:1px solid var(--border);vertical-align:middle;}
-.ld tr.off td{background:var(--bg);}
+.ld tr td:first-child{border-left:5px solid var(--tc,transparent);}
+.ld tr.off td{background:var(--tbg,var(--bg));}
+.ld select.tsel{font-weight:700;color:var(--tc);background:var(--tbg);border-color:transparent;}
+.tleg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.tleg span{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700;background:var(--tbg);color:var(--tc);cursor:pointer;border:1.5px solid transparent;}
+.tleg span.sel{border-color:var(--tc);}
 .ld tr.off .ld-name{color:var(--muted);}
 .ld .ld-name{font-weight:700;white-space:nowrap;}
 .ld .ld-leg{font-size:10.5px;color:var(--muted);font-weight:600;}
@@ -438,7 +443,7 @@ button,input,select,textarea{font-family:inherit;}
 @media (max-width:900px){
   .tmo-hero{grid-template-columns:1fr;}
   .tiers{grid-template-columns:1fr 1fr;}
-  .tr-row{grid-template-columns:26px minmax(0,1fr) 56px 56px;}
+  .tr-row{grid-template-columns:26px minmax(0,1fr) 52px 90px;}
   .tr-row .tr-bar,.tr-row .tr-n{display:none;}
   .tmo-big .tb-v{font-size:44px;}
 }
@@ -740,7 +745,7 @@ button,input,select,textarea{font-family:inherit;}
 
         <div id="tm-carga" style="display:none">
           <div class="ld-help">
-            <span>✍️ Escribí los tiempos como <b>m:ss</b> (ej. 3:43). Se guarda solo al salir de cada casillero.</span>
+            <span>✍️ Escribí los tiempos como <b>m:ss</b> (ej. 3:43). Se guarda solo mientras escribís. Cada color es una tarea: tocá uno abajo para filtrar.</span>
             <div class="tb-spacer"></div>
             <button class="btn" id="tm-copy" onclick="tmCopyPrev()">📑 Copiar tareas del mes anterior</button>
             <button class="btn primary" onclick="tmOpenPaste()">📋 Pegar desde la planilla</button>
@@ -748,6 +753,7 @@ button,input,select,textarea{font-family:inherit;}
           <div class="ld-help"><div class="search" style="max-width:280px"><input id="tm-lq" placeholder="Buscar auxiliar…" oninput="renderTmCarga()"></div>
             <select class="sala-select" id="tm-lf" onchange="renderTmCarga()"><option value="">Todos</option><option value="si">Solo los que toman TMO</option><option value="no">Solo en otra tarea</option><option value="falta">Les falta cargar</option></select>
             <span id="tm-lcount"></span></div>
+          <div class="tleg" id="tm-tleg"></div>
           <div class="ld-wrap"><table class="ld" id="tm-ld"></table></div>
         </div>
 
@@ -1872,6 +1878,18 @@ async function nvExport(){
 // TMO MENSUAL (ATT + ACW + HOLD)
 // ═══════════════════════════════════════════════════════════════
 const TM_TAREAS = ['Atención telefónica','Atención digital','Atención telefónica 7075','Administración de bandejas','Campaña Salud','Soporte','Capacitación','Licencia / vacaciones','Otra tarea'];
+const TM_TC = { // color por tarea
+  'Atención telefónica':        { i:'📞', c:'#2e86de', bg:'rgba(46,134,222,.10)' },
+  'Atención digital':           { i:'💬', c:'#8e6bd8', bg:'rgba(142,107,216,.12)' },
+  'Atención telefónica 7075':   { i:'☎️', c:'#0e7c86', bg:'rgba(14,124,134,.12)' },
+  'Administración de bandejas': { i:'📥', c:'#d35400', bg:'rgba(211,84,0,.11)' },
+  'Campaña Salud':              { i:'🩺', c:'#e8618c', bg:'rgba(232,97,140,.11)' },
+  'Soporte':                    { i:'🛠️', c:'#b9770e', bg:'rgba(243,156,18,.14)' },
+  'Capacitación':               { i:'🎓', c:'#16a085', bg:'rgba(22,160,133,.12)' },
+  'Licencia / vacaciones':      { i:'🌴', c:'#27ae60', bg:'rgba(39,174,96,.12)' },
+  'Otra tarea':                 { i:'🔀', c:'#64748b', bg:'rgba(100,116,139,.12)' },
+};
+const tmTC = t => TM_TC[t] || TM_TC['Otra tarea'];
 const TM_TIERS = [ // rangos de ACW, como las hojas de la planilla
   { k:'rojo',  l:'ACW más de 4:00',  min:240, max:1e9, c:'#c0392b', bg:'rgba(231,76,60,.12)' },
   { k:'ambar', l:'ACW 3:00 a 3:59',  min:180, max:239, c:'#b9770e', bg:'rgba(243,156,18,.15)' },
@@ -1879,6 +1897,7 @@ const TM_TIERS = [ // rangos de ACW, como las hojas de la planilla
   { k:'verde', l:'ACW menos de 2:45', min:0,  max:164, c:'#00a578', bg:'rgba(0,205,148,.13)' },
 ];
 const TM = { data: null, mes: null, tab: 'tablero', tier: '', loading: false, rowsById: {} };
+const fmtSeg = s => s == null || isNaN(s) ? '' : `(${Math.round(s)} s)`;
 const fmtS = s => { if (s == null || isNaN(s)) return '–'; s = Math.round(s); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
 function parseT(v){ // "3:43", "03:43", "03:43:00" (formato planilla), "3.43", "223" (seg)
   v = String(v || '').trim().replace(',', '.'); if (!v) return null;
@@ -1958,16 +1977,16 @@ function renderTmTablero(){
   const d = pv.tmo != null ? st.tmo - pv.tmo : null;
   const pc = k => Math.round(st[k] / st.tmo * 100);
   big.innerHTML = `<div class="tb-l">TMO del CAT · ${mesLbl(TM.mes)}</div>
-    <div class="tb-v">${fmtS(st.tmo)}<small>min por llamada</small></div>
-    <div class="tb-d">${d != null ? `<span class="tmo-delta">${d > 0 ? '▲ +' : d < 0 ? '▼ −' : '= '}${fmtS(Math.abs(d))} vs ${mesLbl(pv.rs[0].mes, true)}</span> ` : ''} Ponderado por llamados: <b>${fmtS(st.wtmo)}</b></div>
+    <div class="tb-v">${fmtS(st.tmo)}<small>${fmtSeg(st.tmo)} · min por llamada</small></div>
+    <div class="tb-d">${d != null ? `<span class="tmo-delta">${d > 0 ? '▲ +' : d < 0 ? '▼ −' : '= '}${fmtS(Math.abs(d))} vs ${mesLbl(pv.rs[0].mes, true)}</span> ` : ''} Ponderado por llamados: <b>${fmtS(st.wtmo)}</b> ${fmtSeg(st.wtmo)}</div>
     <div class="tmo-comp"><div style="width:${pc('att')}%;background:var(--att)"></div><div style="width:${pc('acw')}%;background:var(--acw)"></div><div style="width:${pc('hold')}%;background:var(--hold)"></div></div>
-    <div class="tmo-leg"><span><i style="background:var(--att)"></i>ATT <b>${fmtS(st.att)}</b> · ${pc('att')}%</span><span><i style="background:var(--acw)"></i>ACW <b>${fmtS(st.acw)}</b> · ${pc('acw')}%</span><span><i style="background:var(--hold)"></i>HOLD <b>${fmtS(st.hold)}</b> · ${pc('hold')}%</span></div>`;
+    <div class="tmo-leg"><span><i style="background:var(--att)"></i>ATT <b>${fmtS(st.att)}</b> ${fmtSeg(st.att)} · ${pc('att')}%</span><span><i style="background:var(--acw)"></i>ACW <b>${fmtS(st.acw)}</b> ${fmtSeg(st.acw)} · ${pc('acw')}%</span><span><i style="background:var(--hold)"></i>HOLD <b>${fmtS(st.hold)}</b> ${fmtSeg(st.hold)} · ${pc('hold')}%</span></div>`;
   const dl = (a, b) => a != null && b != null ? (a > b ? `<span class="up">▲ ${fmtS(a-b)}</span>` : a < b ? `<span class="down">▼ ${fmtS(b-a)}</span>` : '=') : '';
   document.getElementById('tm-tiles').innerHTML = `
     <div class="tmo-tile"><div class="tt-l">📞 Llamados atendidos</div><div class="tt-v">${st.llam.toLocaleString('es-AR')}</div><div class="tt-s">${pv.llam ? (st.llam >= pv.llam ? '▲ ' : '▼ ') + Math.abs(st.llam - pv.llam).toLocaleString('es-AR') + ' vs mes anterior' : '&nbsp;'}</div></div>
     <div class="tmo-tile"><div class="tt-l">🎧 Toman TMO</div><div class="tt-v">${st.con.length}</div><div class="tt-s">${st.otras.length} en otra tarea (no cuentan)</div></div>
-    <div class="tmo-tile"><div class="tt-l">🗣️ ATT · hablando</div><div class="tt-v" style="color:var(--att)">${fmtS(st.att)}</div><div class="tt-s">${dl(st.att, pv.att)}&nbsp;</div></div>
-    <div class="tmo-tile"><div class="tt-l">📝 ACW · post-llamada</div><div class="tt-v" style="color:var(--acw)">${fmtS(st.acw)}</div><div class="tt-s">${dl(st.acw, pv.acw)}&nbsp;</div></div>`;
+    <div class="tmo-tile"><div class="tt-l">🗣️ ATT · hablando</div><div class="tt-v" style="color:var(--att)">${fmtS(st.att)} <span style="font-size:13px;font-weight:600;color:var(--muted)">${fmtSeg(st.att)}</span></div><div class="tt-s">${dl(st.att, pv.att)}&nbsp;</div></div>
+    <div class="tmo-tile"><div class="tt-l">📝 ACW · post-llamada</div><div class="tt-v" style="color:var(--acw)">${fmtS(st.acw)} <span style="font-size:13px;font-weight:600;color:var(--muted)">${fmtSeg(st.acw)}</span></div><div class="tt-s">${dl(st.acw, pv.acw)}&nbsp;</div></div>`;
   document.getElementById('tm-tiers').innerHTML = TM_TIERS.map(t => { const n = st.con.filter(r => tierOf(r.acw_s).k === t.k).length;
     return `<div class="tier ${TM.tier===t.k?'sel':''}" style="--tc:${t.c};--tbg:${t.bg}" onclick="TM.tier=TM.tier==='${t.k}'?'':'${t.k}';renderTmTablero()"><div class="ti-v">${n}</div><div class="ti-l">${t.l}</div><div class="ti-s">${Math.round(n/st.con.length*100)}% de los auxiliares</div></div>`; }).join('');
   const q = normTxt(document.getElementById('tm-q').value.trim()), sort = document.getElementById('tm-sort').value;
@@ -1982,12 +2001,12 @@ function renderTmTablero(){
       <div><div class="cname" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.colaborador)}</div>${r.observacion ? `<div style="font-size:10.5px;color:var(--muted)">${esc(r.observacion)}</div>` : ''}</div>
       <div class="tr-bar"><div style="width:${r.att_s/mx*100}%;background:var(--att)"></div><div style="width:${r.acw_s/mx*100}%;background:var(--acw)"></div><div style="width:${r.hold_s/mx*100}%;background:var(--hold)"></div><span class="tr-avg" style="left:${st.tmo/mx*100}%"></span></div>
       <span class="acw-b" style="--tc:${t.c};--tbg:${t.bg}" title="ACW">${fmtS(r.acw_s)}</span>
-      <span class="tr-tmo" style="color:${T > st.tmo * 1.1 ? '#c0392b' : T < st.tmo * 0.9 ? 'var(--avanza-md)' : 'var(--text)'}">${fmtS(T)}</span>
+      <span class="tr-tmo" style="color:${T > st.tmo * 1.1 ? '#c0392b' : T < st.tmo * 0.9 ? 'var(--avanza-md)' : 'var(--text)'}">${fmtS(T)} <span style="font-weight:600;font-size:10.5px;color:var(--muted)">${fmtSeg(T)}</span></span>
       <span class="tr-n">${r.llamados != null ? r.llamados + ' 📞' : ''}</span></div>`; }).join('') : '<div class="ll-empty">Nadie en este filtro.</div>')
     + (list.length < full ? `<div class="rk-more" style="text-align:center;cursor:pointer" onclick="TM.verTodos=1;renderTmTablero()">Ver los ${full} auxiliares ↓</div>` : TM.verTodos && full > 20 && !q && !TM.tier ? `<div class="rk-more" style="text-align:center;cursor:pointer" onclick="TM.verTodos=0;renderTmTablero()">Mostrar solo los primeros 20 ↑</div>` : '');
   const grp = {}; st.otras.forEach(r => { const k = r.toma_tmo ? 'Les falta cargar el TMO' : r.tarea === 'Atención telefónica' ? 'Sin TMO este mes' : r.tarea; (grp[k] = grp[k] || []).push(r.colaborador); });
   document.getElementById('tm-otras').innerHTML = Object.keys(grp).length ? `<div class="home-h2" style="width:100%;margin:0">🔀 No toman TMO este mes <span>no entran en los promedios</span></div>` + Object.entries(grp).sort((a, b) => b[1].length - a[1].length).map(([k, ns]) =>
-    `<div class="otra-card"><h5>${k === 'Les falta cargar el TMO' ? '⚠️' : '🔀'} ${esc(k)} · ${ns.length}</h5><div class="oc-n">${ns.sort().map(esc).join(' · ')}</div></div>`).join('') : '';
+    `<div class="otra-card" style="border-left:5px solid ${TM_TC[k] ? TM_TC[k].c : 'var(--border)'}"><h5>${k === 'Les falta cargar el TMO' ? '⚠️' : (TM_TC[k] ? TM_TC[k].i : '🔀')} ${esc(k)} · ${ns.length}</h5><div class="oc-n">${ns.sort().map(esc).join(' · ')}</div></div>`).join('') : '';
 }
 function tmDetail(n){
   const rs = TM.data.filter(r => r.colaborador === n).sort((a, b) => a.mes.localeCompare(b.mes));
@@ -1998,7 +2017,7 @@ function tmDetail(n){
   const cmp = (k, lbl, col) => { const v = cur?.[k], a = st[k.replace('_s','')]; if (v == null || a == null) return '';
     const d = v - a; return `<div class="det-cat" style="background:var(--bg);color:${col}"><div class="dc-n">${fmtS(v)}</div><div class="dc-l">${lbl}</div><div style="font-size:11px;font-weight:700;color:${d > 0 ? '#c0392b' : 'var(--avanza-md)'}">${d > 0 ? '+' : '−'}${fmtS(Math.abs(d))} vs CAT</div></div>`; };
   let html = cur && tmoOf(cur) != null ? `<div class="det-cats">${cmp('att_s','ATT','var(--att)')}${cmp('acw_s','ACW','var(--acw)')}${cmp('hold_s','HOLD','var(--hold)')}
-      <div class="det-cat" style="background:#1a2340;color:#fff"><div class="dc-n">${fmtS(tmoOf(cur))}</div><div class="dc-l">TMO ${mesLbl(TM.mes, true)}</div><div style="font-size:11px;font-weight:700">${cur.llamados || 0} llamados</div></div></div>`
+      <div class="det-cat" style="background:#1a2340;color:#fff"><div class="dc-n">${fmtS(tmoOf(cur))}</div><div class="dc-l">TMO ${mesLbl(TM.mes, true)} ${fmtSeg(tmoOf(cur))}</div><div style="font-size:11px;font-weight:700">${cur.llamados || 0} llamados</div></div></div>`
     : `<div class="nv-empty" style="margin-bottom:12px">${cur ? '🔀 ' + esc(cur.tarea) + ': no toma TMO este mes.' : 'Sin datos este mes.'}</div>`;
   const con = rs.filter(r => tmoOf(r) != null), mx = Math.max(1, ...con.map(tmoOf));
   html += `<div class="det-month-h" style="text-transform:none">📈 Mes a mes</div>` + (rs.length ? rs.slice().reverse().map(r => { const T = tmoOf(r);
@@ -2020,6 +2039,10 @@ function renderTmCarga(){
   let rows = tmRoster().filter(r => !q || normTxt(r.colaborador).includes(q));
   if (f === 'si') rows = rows.filter(r => r.toma_tmo); if (f === 'no') rows = rows.filter(r => !r.toma_tmo);
   if (f === 'falta') rows = rows.filter(r => r.toma_tmo && tmoOf(r) == null);
+  if (TM.ftarea) rows = rows.filter(r => r.tarea === TM.ftarea);
+  const cnt = {}; tmRoster().forEach(r => cnt[r.tarea] = (cnt[r.tarea] || 0) + 1);
+  document.getElementById('tm-tleg').innerHTML = TM_TAREAS.filter(t => cnt[t]).map(t => { const c = tmTC(t);
+    return `<span class="${TM.ftarea===t?'sel':''}" style="--tc:${c.c};--tbg:${c.bg}" onclick="TM.ftarea=TM.ftarea==='${t}'?'':'${t}';renderTmCarga()" title="Filtrar por ${t}">${c.i} ${t} · ${cnt[t]}</span>`; }).join('') + (TM.ftarea ? '<span style="--tc:var(--muted);--tbg:var(--bg)" onclick="TM.ftarea=\'\';renderTmCarga()">✕ Ver todas</span>' : '');
   const all = tmRoster(), falta = all.filter(r => r.toma_tmo && tmoOf(r) == null).length;
   document.getElementById('tm-lcount').innerHTML = `<b>${all.filter(r => tmoOf(r) != null).length}</b> con TMO · <b>${all.filter(r => !r.toma_tmo).length}</b> en otra tarea${falta ? ` · <span style="color:#c0392b;font-weight:700">${falta} sin cargar</span>` : ' · ✅ completo'}`;
   const comp = (LL.colabs || []);
@@ -2030,10 +2053,11 @@ function tmRowHtml(r, comp){
   const k = esc(r.colaborador).replace(/'/g, "\\'"), on = r.toma_tmo, c = comp.find(x => x.nombre === r.colaborador);
   const pend = tmPendGet()[TM.mes + '|' + r.colaborador];
   const inp = (fld, cls, val) => `<input class="${cls}" ${on ? '' : 'disabled'} value="${val ?? ''}" data-f="${fld}" placeholder="${on ? (cls === 't' ? 'm:ss' : '0') : '—'}" onchange="tmEdit('${k}',this)" oninput="tmTypingSave('${k}',this)" onkeydown="tmKey(event)">`;
-  return `<tr class="${on ? '' : 'off'}" data-n="${esc(r.colaborador)}">
+  const tc = tmTC(r.tarea);
+  return `<tr class="${on ? '' : 'off'}" data-n="${esc(r.colaborador)}" style="--tc:${tc.c};--tbg:${tc.bg}">
     <td class="st" id="st-${tmId(r.colaborador)}">${pend ? '⏳' : r._nuevo ? '' : '✓'}</td>
     <td><div class="ld-name">${esc(r.colaborador)}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div></td>
-    <td><select data-f="tarea" onchange="tmEdit('${k}',this)">${TM_TAREAS.map(t => `<option ${t === r.tarea ? 'selected' : ''}>${t}</option>`).join('')}${TM_TAREAS.includes(r.tarea) ? '' : `<option selected>${esc(r.tarea)}</option>`}</select></td>
+    <td><select class="tsel" data-f="tarea" onchange="tmEdit('${k}',this)">${TM_TAREAS.map(t => `<option ${t === r.tarea ? 'selected' : ''} value="${t}">${tmTC(t).i} ${t}</option>`).join('')}${TM_TAREAS.includes(r.tarea) ? '' : `<option selected>${esc(r.tarea)}</option>`}</select></td>
     <td><button class="tog ${on ? 'on' : ''}" data-f="toma_tmo" onclick="tmEdit('${k}',this)" title="${on ? 'Toma TMO' : 'No toma TMO'}"></button></td>
     <td>${inp('att_s','t', r.att_s != null ? fmtS(r.att_s) : '')}</td><td>${inp('acw_s','t', r.acw_s != null ? fmtS(r.acw_s) : '')}</td><td>${inp('hold_s','t', r.hold_s != null ? fmtS(r.hold_s) : '')}</td>
     <td class="tmo-auto">${on ? fmtS(tmoOf(r)) : '<span style="color:var(--muted);font-weight:600;font-size:11px">no toma</span>'}</td>
