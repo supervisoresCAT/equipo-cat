@@ -1003,7 +1003,7 @@ async function flushOutbox(){
 }
 setInterval(flushOutbox, 15000);
 window.addEventListener('online', flushOutbox);
-window.addEventListener('beforeunload', e => { if (outboxGet().length || SAVE.busy){ e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { tmCommitFocused(); if (outboxGet().length || SAVE.busy || Object.keys(tmPendGet()).length){ e.preventDefault(); e.returnValue = ''; } });
 
 // ═══════════════════════════════════════════════════════════════
 // ACCESO + ¿QUIÉN SOS?
@@ -1064,8 +1064,8 @@ function subscribeRealtime(){
     .on('postgres_changes', { event: '*', schema: 'public', table: 'cat_novedades' }, () => { if (NV.data) loadNV(true); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'cat_tmo' }, p => tmRemote(p))
     .subscribe(status => setLive(status === 'SUBSCRIBED'));
-  setInterval(() => { if (document.hidden) return; if (LL.data) loadLL(true); if (NV.data) loadNV(true); }, 60000); // respaldo por si se corta el tiempo real
-  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (LL.data) loadLL(true); if (NV.data) loadNV(true); });
+  setInterval(() => { if (document.hidden) return; if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true); }, 60000); // respaldo por si se corta el tiempo real
+  document.addEventListener('visibilitychange', () => { if (document.hidden){ tmCommitFocused(); return; } if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true); });
 }
 function setLive(on){
   document.getElementById('live-dot').classList.toggle('off', !on);
@@ -1115,7 +1115,7 @@ async function loadLL(force){
     if (error){ LL.loading = false; toast('No se pudieron cargar los llamados', 'err'); return; }
     all.push(...data); if (data.length < 1000) break; from += 1000;
   }
-  const cq = await sb.from('sj_colaboradores').select('nombre,activo').order('nombre');
+  const cq = await sb.from('sj_colaboradores').select('nombre,activo,legajo,ingreso').order('nombre');
   LL.colabs = cq.error ? [...new Set(all.map(r => r.colaborador))].sort().map(n => ({ nombre: n, activo: true })) : cq.data;
   document.getElementById('la-colabs').innerHTML = LL.colabs.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join('');
   const seen = new Set(all.map(r => r.client_id).filter(Boolean));
@@ -1612,7 +1612,7 @@ async function loadNV(force){
     all.push(...data); if (data.length < 1000) break; from += 1000;
   }
   if (!LL.colabs){
-    const cq = await sb.from('sj_colaboradores').select('nombre,activo').order('nombre');
+    const cq = await sb.from('sj_colaboradores').select('nombre,activo,legajo,ingreso').order('nombre');
     if (!cq.error){ LL.colabs = cq.data; document.getElementById('la-colabs').innerHTML = LL.colabs.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join(''); }
   }
   const seen = new Set(all.map(r => r.client_id).filter(Boolean));
@@ -1879,7 +1879,7 @@ const TM_TIERS = [ // rangos de ACW, como las hojas de la planilla
   { k:'verde', l:'ACW menos de 2:45', min:0,  max:164, c:'#00a578', bg:'rgba(0,205,148,.13)' },
 ];
 const TM = { data: null, mes: null, tab: 'tablero', tier: '', loading: false, rowsById: {} };
-const fmtS = s => s == null || isNaN(s) ? '–' : `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+const fmtS = s => { if (s == null || isNaN(s)) return '–'; s = Math.round(s); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
 function parseT(v){ // "3:43", "03:43", "03:43:00" (formato planilla), "3.43", "223" (seg)
   v = String(v || '').trim().replace(',', '.'); if (!v) return null;
   let m = v.match(/^(\d{1,2})[:.](\d{1,2})(?:[:.]00)?$/); if (m){ const s = +m[1]*60 + +m[2]; return +m[2] < 60 ? s : NaN; }
@@ -1901,17 +1901,23 @@ async function loadTM(force){
   }
   const cq = await sb.from('sj_colaboradores').select('nombre,activo,legajo,ingreso').order('nombre');
   if (!cq.error){ LL.colabs = cq.data; document.getElementById('la-colabs').innerHTML = cq.data.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join(''); }
+  // nunca perder lo que todavía no subió: se vuelve a aplicar encima de lo que trajo el servidor
   TM.data = all; TM.loading = false;
-  if (!TM.mes){ const ms = [...new Set(all.map(r => r.mes))].sort(); TM.mes = ms.pop() || tmPrevMes(todayStr().slice(0,7) + '-01'.slice(0,0)); }
+  if (!TM.mes) TM.mes = tmPrevMes(todayStr().slice(0,7)); // a principio de mes se carga el mes que terminó
   tmApplyPending();
+  if (tmTyping()) { tmStatusOnly(); return; } // alguien está escribiendo en la carga: no le re-dibujo la tabla
   render();
 }
+function tmTyping(){ const a = document.activeElement; return S.view === 'tmo' && TM.tab === 'carga' && a && a.closest && !!a.closest('#tm-ld'); }
+function tmStatusOnly(){ const p = tmPendGet(); document.querySelectorAll('#tm-ld tr[data-n]').forEach(tr => { const n = tr.dataset.n, st = document.getElementById('st-' + tmId(n)); if (st && !p[TM.mes + '|' + n] && TM.data.some(r => r.mes === TM.mes && r.colaborador === n && r.id)) st.textContent = '✓'; }); }
 function tmRemote(p){
   if (!TM.data) return;
   const r = p.new; if (!r || !r.id) return;
   const i = TM.data.findIndex(x => x.id === r.id);
-  if (i >= 0){ if (TM.data[i].updated_at !== r.updated_at){ TM.data[i] = r; tmRenderSoft(r); } }
-  else { TM.data.push(r); tmRenderSoft(r); }
+  const pend = tmPendGet()[r.mes + '|' + r.colaborador];
+  const merged = pend ? { ...r, ...pend.patch } : r;
+  if (i >= 0){ if (TM.data[i].updated_at !== r.updated_at){ TM.data[i] = merged; tmRenderSoft(merged); } }
+  else { const j = TM.data.findIndex(x => !x.id && x.mes === r.mes && x.colaborador === r.colaborador); if (j >= 0) TM.data[j] = merged; else TM.data.push(merged); tmRenderSoft(merged); }
 }
 function tmRenderSoft(r){ // no re-dibujar la tabla de carga mientras alguien escribe
   if (S.view !== 'tmo') return;
@@ -2023,7 +2029,7 @@ function renderTmCarga(){
 function tmRowHtml(r, comp){
   const k = esc(r.colaborador).replace(/'/g, "\\'"), on = r.toma_tmo, c = comp.find(x => x.nombre === r.colaborador);
   const pend = tmPendGet()[TM.mes + '|' + r.colaborador];
-  const inp = (fld, cls, val) => `<input class="${cls}" ${on ? '' : 'disabled'} value="${val ?? ''}" data-f="${fld}" placeholder="${on ? (cls === 't' ? 'm:ss' : '0') : '—'}" onchange="tmEdit('${k}',this)" onkeydown="tmKey(event)">`;
+  const inp = (fld, cls, val) => `<input class="${cls}" ${on ? '' : 'disabled'} value="${val ?? ''}" data-f="${fld}" placeholder="${on ? (cls === 't' ? 'm:ss' : '0') : '—'}" onchange="tmEdit('${k}',this)" oninput="tmTypingSave('${k}',this)" onkeydown="tmKey(event)">`;
   return `<tr class="${on ? '' : 'off'}" data-n="${esc(r.colaborador)}">
     <td class="st" id="st-${tmId(r.colaborador)}">${pend ? '⏳' : r._nuevo ? '' : '✓'}</td>
     <td><div class="ld-name">${esc(r.colaborador)}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div></td>
@@ -2032,7 +2038,7 @@ function tmRowHtml(r, comp){
     <td>${inp('att_s','t', r.att_s != null ? fmtS(r.att_s) : '')}</td><td>${inp('acw_s','t', r.acw_s != null ? fmtS(r.acw_s) : '')}</td><td>${inp('hold_s','t', r.hold_s != null ? fmtS(r.hold_s) : '')}</td>
     <td class="tmo-auto">${on ? fmtS(tmoOf(r)) : '<span style="color:var(--muted);font-weight:600;font-size:11px">no toma</span>'}</td>
     <td>${inp('llamados','n', r.llamados ?? '')}</td>
-    <td><input data-f="observacion" value="${esc(r.observacion || '')}" placeholder="Ej: Soporte, licencia 10 días…" onchange="tmEdit('${k}',this)" onkeydown="tmKey(event)"></td></tr>`;
+    <td><input data-f="observacion" value="${esc(r.observacion || '')}" placeholder="Ej: Soporte, licencia 10 días…" onchange="tmEdit('${k}',this)" oninput="tmTypingSave('${k}',this)" onkeydown="tmKey(event)"></td></tr>`;
 }
 const tmId = n => 'r' + Array.from(n).reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
 function tmKey(e){ // Enter = bajar a la fila siguiente, mismo casillero (como en Excel)
@@ -2052,25 +2058,43 @@ function tmRefreshRow(n){
 function tmPendGet(){ try { return JSON.parse(localStorage.getItem('cat_tmo_pend') || '{}'); } catch { return {}; } }
 function tmPendSet(o){ try { localStorage.setItem('cat_tmo_pend', JSON.stringify(o)); } catch {} refreshSaveState(); }
 function tmApplyPending(){ const p = tmPendGet(); Object.values(p).forEach(x => { const r = TM.data.find(y => y.mes === x.mes && y.colaborador === x.colaborador); if (r) Object.assign(r, x.patch); else TM.data.push({ mes: x.mes, colaborador: x.colaborador, tarea: 'Atención telefónica', toma_tmo: true, ...x.patch, _pend: true }); }); }
-function tmEdit(n, el){
+// mientras escribís: a los 1,2 s sin tocar nada, si el valor es válido se guarda solo
+function tmTypingSave(n, el){
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { const f = el.dataset.f, v = el.value.trim();
+    if (['att_s','acw_s','hold_s'].includes(f) && v && (Number.isNaN(parseT(v)) || !/^\d{1,2}[:.]\d{2}$|^\d{3,4}$/.test(v))) return; // todavía incompleto
+    if (f === 'llamados' && v && !/^\d+$/.test(v)) return;
+    tmEdit(n, el, true); }, 1200);
+}
+function tmCommitFocused(){ const a = document.activeElement; if (a && a.closest && a.closest('#tm-ld') && a.dataset.f && a.dataset.f !== 'toma_tmo' && a.tagName === 'INPUT'){ clearTimeout(a._t); tmEdit(a.closest('tr').dataset.n, a, true); } }
+window.addEventListener('pagehide', () => { tmCommitFocused(); });
+function tmEdit(n, el, silent){
   if (!S.user) return showWho();
   const f = el.dataset.f; let v;
   if (f === 'toma_tmo') v = !el.classList.contains('on');
-  else if (['att_s','acw_s','hold_s'].includes(f)){ v = parseT(el.value); if (Number.isNaN(v) || (v != null && v > 7200)){ el.classList.add('bad'); return toast('Tiempo no válido: escribilo como m:ss (ej. 3:43)', 'err'); } el.classList.remove('bad'); }
-  else if (f === 'llamados'){ v = el.value.trim() === '' ? null : parseInt(el.value, 10); if (Number.isNaN(v) || v < 0){ el.classList.add('bad'); return toast('Llamados: poné un número', 'err'); } el.classList.remove('bad'); }
+  else if (['att_s','acw_s','hold_s'].includes(f)){ v = parseT(el.value); if (Number.isNaN(v) || (v != null && v > 7200)){ el.classList.add('bad'); return silent ? null : toast('Tiempo no válido: escribilo como m:ss (ej. 3:43)', 'err'); } el.classList.remove('bad'); }
+  else if (f === 'llamados'){ v = el.value.trim() === '' ? null : Number(el.value.trim()); if (!Number.isInteger(v) && v !== null || v < 0){ el.classList.add('bad'); return silent ? null : toast('Llamados: poné un número entero', 'err'); } el.classList.remove('bad'); }
   else v = el.value.trim() || null;
   const patch = { [f]: v };
   if (f === 'tarea') patch.toma_tmo = v === 'Atención telefónica'; // otra tarea = no toma TMO (se puede volver a prender con el interruptor)
-  tmQueue(n, TM.mes, patch);
+  const cur = TM.data.find(x => x.mes === TM.mes && x.colaborador === n);
+  if (cur && Object.keys(patch).every(k => (cur[k] ?? null) === (patch[k] ?? null))) return; // no cambió nada
+  tmQueue(n, TM.mes, patch, silent);
 }
-function tmQueue(n, mes, patch){
+function tmQueue(n, mes, patch, silent){
   const key = mes + '|' + n, p = tmPendGet();
   let r = TM.data.find(x => x.mes === mes && x.colaborador === n);
   p[key] = { mes, colaborador: n, patch: { ...(p[key]?.patch || {}), ...patch }, stamp: p[key]?.stamp ?? r?.updated_at ?? null, id: p[key]?.id ?? r?.id ?? null };
   tmPendSet(p);
   if (r) Object.assign(r, patch); else { r = { mes, colaborador: n, tarea: 'Atención telefónica', toma_tmo: true, ...patch }; TM.data.push(r); }
-  if (S.view === 'tmo' && TM.tab === 'carga') tmRefreshRow(n);
+  if (S.view === 'tmo' && TM.tab === 'carga'){ if (silent) tmUpdateCells(n); else tmRefreshRow(n); }
   clearTimeout(TM._t); TM._t = setTimeout(tmFlush, 250);
+}
+function tmUpdateCells(n){ // actualiza TMO y estado sin tocar el casillero donde estás escribiendo
+  const tr = document.querySelector(`#tm-ld tr[data-n="${CSS.escape(n)}"]`); if (!tr) return;
+  const r = TM.data.find(x => x.mes === TM.mes && x.colaborador === n); if (!r) return;
+  const c = tr.querySelector('.tmo-auto'); if (c && r.toma_tmo) c.textContent = fmtS(tmoOf(r));
+  const st = document.getElementById('st-' + tmId(n)); if (st) st.textContent = '⏳';
 }
 let tmFlushing = false;
 async function tmFlush(){
@@ -2105,6 +2129,11 @@ async function tmFlush(){
         toast(`No se pudo guardar ${x.colaborador}: ${r.error.message}`, 'err'); continue;
       }
       const row = r.data && r.data[0];
+      if (!row){ // nadie confirmó el guardado: queda pendiente con la versión más nueva para reintentar
+        const fr = await withRetry(() => sb.from('cat_tmo').select('id,updated_at').eq('mes', x.mes).eq('colaborador', x.colaborador));
+        const p2 = tmPendGet(); if (p2[key] && fr.data && fr.data[0]){ p2[key].id = fr.data[0].id; p2[key].stamp = fr.data[0].updated_at; tmPendSet(p2); }
+        TM.retries = (TM.retries || 0) + 1; continue;
+      }
       const p = tmPendGet();
       if (p[key] && JSON.stringify(p[key].patch) === JSON.stringify(x.patch)) delete p[key];
       else if (p[key] && row){ p[key].id = row.id; p[key].stamp = row.updated_at; } // hubo otro cambio mientras guardaba
@@ -2204,7 +2233,7 @@ let manualBusy = false;
 async function manualSave(){
   if (manualBusy) return; manualBusy = true;
   try {
-    const a = document.activeElement; if (a && a.closest && a.closest('#tm-ld') && a.onchange) { a.blur(); }
+    tmCommitFocused();
     await flushOutbox(); await tmFlush();
     const pend = outboxGet().length + Object.keys(tmPendGet()).length;
     const r = await withRetry(() => sb.from('cat_tmo').select('id').limit(1));
