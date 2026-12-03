@@ -251,7 +251,7 @@ button,input,select,textarea{font-family:inherit;}
 .save-state.busy{background:var(--impulsa-lt);color:var(--impulsa);}
 .save-state.warn{background:var(--save-lt);color:#b9770e;}
 .save-state.err{background:var(--danger-lt);color:var(--danger);}
-@media (max-width:600px){ .save-state .ss-txt{display:none;} }
+@media (max-width:600px){ .save-state .ss-txt{display:none;} .btn-save .bs-txt{display:none;} }
 
 /* ALERTAS 3+ */
 .alert-panel{background:linear-gradient(135deg,#fff5f5 0%,#fdeaea 100%);border:1px solid #f5c2c0;border-radius:14px;padding:9px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
@@ -358,6 +358,89 @@ button,input,select,textarea{font-family:inherit;}
   .nv-kpis{grid-template-columns:1fr 1fr;}
   .nv-kpis .kmain{grid-column:span 2;}
   .tipo-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
+/* TMO MENSUAL */
+:root{--att:#2e86de;--acw:#8e6bd8;--hold:#f39c12;}
+.tmo-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px;}
+.tmo-big{position:relative;overflow:hidden;border-radius:22px;padding:22px 24px;color:#fff;box-shadow:var(--shadow-lg);
+  background:radial-gradient(circle at 12% 18%,rgba(142,107,216,.55) 0%,transparent 50%),radial-gradient(circle at 90% 90%,rgba(46,134,222,.55) 0%,transparent 55%),linear-gradient(135deg,#1a2340 0%,#26336a 100%);}
+.tmo-big .tb-l{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;}
+.tmo-big .tb-v{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1;margin:8px 0 4px;font-variant-numeric:tabular-nums;}
+.tmo-big .tb-v small{font-size:16px;font-weight:600;letter-spacing:0;opacity:.7;margin-left:6px;}
+.tmo-big .tb-d{font-size:12.5px;opacity:.9;}
+.tmo-delta{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800;background:rgba(255,255,255,.16);}
+.tmo-comp{display:flex;height:16px;border-radius:9px;overflow:hidden;margin:16px 0 8px;background:rgba(255,255,255,.12);}
+.tmo-comp div{height:100%;transition:width .6s ease;}
+.tmo-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;}
+.tmo-leg b{font-variant-numeric:tabular-nums;}
+.tmo-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+.tmo-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.tmo-tile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);}
+.tmo-tile .tt-l{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.tmo-tile .tt-v{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-top:2px;font-variant-numeric:tabular-nums;}
+.tmo-tile .tt-s{font-size:11px;color:var(--muted);}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;}
+.tier{border-radius:14px;padding:11px 14px;cursor:pointer;border:2px solid transparent;transition:.15s;background:var(--tbg);color:var(--tc);}
+.tier:hover{transform:translateY(-1px);}
+.tier.sel{border-color:var(--tc);}
+.tier .ti-v{font-size:24px;font-weight:800;}
+.tier .ti-l{font-size:11.5px;font-weight:700;}
+.tier .ti-s{font-size:10.5px;opacity:.8;}
+.tmo-rank{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;}
+.tr-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--white);}
+.tr-row{display:grid;grid-template-columns:30px minmax(150px,220px) minmax(0,1fr) 62px 66px 64px;gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--border);cursor:pointer;font-size:12.5px;}
+.tr-row:hover{background:var(--slot-hover);}
+.tr-row:last-child{border-bottom:none;}
+.tr-bar{position:relative;height:18px;display:flex;border-radius:6px;overflow:visible;}
+.tr-bar > div{height:100%;}
+.tr-bar > div:first-child{border-radius:6px 0 0 6px;}
+.tr-bar > div:nth-child(3){border-radius:0 6px 6px 0;}
+.tr-avg{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);opacity:.55;border-radius:2px;}
+.tr-tmo{font-weight:800;font-variant-numeric:tabular-nums;text-align:right;}
+.acw-b{display:inline-block;padding:2px 7px;border-radius:7px;font-weight:800;font-size:11px;font-variant-numeric:tabular-nums;background:var(--tbg);color:var(--tc);text-align:center;}
+.tr-n{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;}
+.otras{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.otra-card{flex:1;min-width:220px;background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:10px 12px;}
+.otra-card h5{font-size:12px;font-weight:800;margin-bottom:6px;}
+.otra-card .oc-n{font-size:11.5px;color:var(--muted);line-height:1.6;}
+/* carga */
+.ld-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:auto;max-height:70vh;}
+.ld{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%;}
+.ld th{position:sticky;top:0;z-index:2;background:var(--white);font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:9px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;}
+.ld td{padding:4px 8px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.ld tr.off td{background:var(--bg);}
+.ld tr.off .ld-name{color:var(--muted);}
+.ld .ld-name{font-weight:700;white-space:nowrap;}
+.ld .ld-leg{font-size:10.5px;color:var(--muted);font-weight:600;}
+.ld input,.ld select{width:100%;padding:6px 7px;border:1px solid var(--border);border-radius:8px;font-size:12.5px;background:var(--white);color:var(--text);outline:none;font-variant-numeric:tabular-nums;}
+.ld input:focus,.ld select:focus{border-color:var(--impulsa);box-shadow:0 0 0 3px rgba(91,155,213,.15);}
+.ld input.t{width:64px;text-align:center;}
+.ld input.n{width:70px;text-align:center;}
+.ld input.bad{border-color:var(--danger);background:var(--danger-lt);}
+.ld select{min-width:150px;}
+.ld .tmo-auto{font-weight:800;font-variant-numeric:tabular-nums;text-align:center;}
+.ld .st{font-size:13px;width:20px;text-align:center;}
+.tog{position:relative;width:38px;height:22px;border-radius:12px;background:var(--border);cursor:pointer;border:none;transition:.15s;flex-shrink:0;}
+.tog::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.tog.on{background:var(--avanza);}
+.tog.on::after{left:19px;}
+.ld-help{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12px;color:var(--muted);}
+.paste-area{width:100%;min-height:160px;font-family:ui-monospace,monospace;font-size:11.5px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--white);color:var(--text);}
+.pv{max-height:220px;overflow:auto;border:1px solid var(--border);border-radius:10px;margin-top:10px;font-size:12px;}
+.pv div{padding:5px 10px;border-bottom:1px solid var(--border);display:flex;gap:8px;}
+.pv .ok{color:var(--avanza-md);font-weight:700;} .pv .ko{color:var(--danger);font-weight:700;}
+/* evolución */
+.ev-heat{border-collapse:separate;border-spacing:3px;font-size:11.5px;}
+.ev-heat td,.ev-heat th{padding:5px 8px;border-radius:7px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.ev-heat th{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;}
+.ev-heat td.nm{text-align:left;font-weight:700;background:none;}
+@media (max-width:900px){
+  .tmo-hero{grid-template-columns:1fr;}
+  .tiers{grid-template-columns:1fr 1fr;}
+  .tr-row{grid-template-columns:26px minmax(0,1fr) 56px 56px;}
+  .tr-row .tr-bar,.tr-row .tr-n{display:none;}
+  .tmo-big .tb-v{font-size:44px;}
 }
 
 /* MODAL */
@@ -486,6 +569,7 @@ button,input,select,textarea{font-family:inherit;}
       <div class="sb-section">Colaboradores</div>
       <div class="nav-item" data-view="llamados" onclick="goView('llamados')"><span class="ni-icon">⚠️</span>Llamados de atención</div>
       <div class="nav-item" data-view="novedades" onclick="goView('novedades')"><span class="ni-icon">🕒</span>Horarios y ausencias</div>
+      <div class="nav-item" data-view="tmo" onclick="goView('tmo')"><span class="ni-icon">⏱️</span>TMO mensual</div>
       <div class="sb-section">Próximamente</div>
       <div class="nav-item soon"><span class="ni-icon">🧩</span>Más módulos<span class="soon-tag">PRONTO</span></div>
     </nav>
@@ -504,6 +588,7 @@ button,input,select,textarea{font-family:inherit;}
         <div class="tb-sub">Equipo CAT</div>
       </div>
       <div class="tb-right">
+        <button class="btn btn-save" onclick="manualSave()" title="Guardar y verificar que todo quedó en el servidor (Ctrl+S)" style="background:var(--avanza);border-color:var(--avanza);color:#fff">💾 <span class="bs-txt">Guardar</span></button>
         <span class="save-state" id="save-state" title="Estado de guardado"><span id="ss-ico">✓</span><span class="ss-txt" id="ss-txt">Todo guardado</span></span>
         <button class="btn icon ghost" title="Modo oscuro" onclick="toggleTheme()">🌓</button>
         <button class="user-badge" id="user-badge" onclick="showWho()" title="Cambiar de usuario">👤 <span class="ub-name" id="ub-name">—</span></button>
@@ -521,6 +606,7 @@ button,input,select,textarea{font-family:inherit;}
             <span class="hh-chip" onclick="goView('novedades');nvTab('hoy')">📍 Hoy en el CAT</span>
             <span class="hh-chip" onclick="goView('novedades');setTimeout(()=>nvOpenAdd(),300)">🕒 Cargar horario / ausencia</span>
             <span class="hh-chip" onclick="goView('llamados');setTimeout(()=>llOpenAdd(),300)">＋ Cargar un llamado</span>
+            <span class="hh-chip" onclick="goView('tmo')">⏱️ TMO del mes</span>
             <span class="hh-chip" onclick="goView('llamados');llTab('ranking')">🏆 Ranking mensual</span>
           </div>
           <div class="hh-emoji">🎧</div>
@@ -563,6 +649,7 @@ button,input,select,textarea{font-family:inherit;}
         <div class="home-h2">💡 Tips rápidos</div>
         <div class="tips">
           <div class="tip"><div class="t-ico">🔍</div>Buscá por nombre sin importar tildes, y tocá un mes del gráfico para filtrar.</div>
+          <div class="tip"><div class="t-ico">⏱️</div>TMO: pegá las filas de tu planilla con <b>📋 Pegar desde la planilla</b> y se cargan todos de una. Los que están en otra tarea, apagales el interruptor.</div>
           <div class="tip"><div class="t-ico">📅</div>¿Licencia de varios días? Cargala una sola vez con Desde y Hasta: se arma cada día de lunes a sábado.</div>
           <div class="tip"><div class="t-ico">🗓️</div>En la planilla de horarios, tocá el número de un día para ver todo lo de ese día.</div>
           <div class="tip"><div class="t-ico">⚠️</div>En la planilla, los que llegaron a 3 o más en el mes aparecen en rojo.</div>
@@ -619,6 +706,55 @@ button,input,select,textarea{font-family:inherit;}
             <button class="btn" onclick="NV.q='';NV.mes='';NV.tipo='';document.getElementById('nv-q').value='';renderNvRes()">Limpiar filtros</button>
           </div>
           <div class="ll-table-wrap"><table class="ll-table" id="nv-table"></table></div>
+        </div>
+      </section>
+
+      <!-- TMO MENSUAL -->
+      <section id="view-tmo" style="display:none">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+          <div class="ll-tabs" id="tm-tabs" style="margin:0"><button data-tab="tablero" class="active" onclick="tmTab('tablero')">📊 Tablero</button><button data-tab="carga" onclick="tmTab('carga')">✏️ Carga del mes</button><button data-tab="evo" onclick="tmTab('evo')">📈 Evolución</button></div>
+          <div class="tb-spacer"></div>
+          <button class="btn icon" onclick="tmShift(-1)">‹</button>
+          <div class="pm-month" id="tm-month" style="min-width:170px"></div>
+          <button class="btn icon" onclick="tmShift(1)">›</button>
+          <button class="btn" onclick="tmExport()">⬇️ Excel</button>
+        </div>
+
+        <div id="tm-tablero">
+          <div class="tmo-hero">
+            <div class="tmo-big" id="tm-big"></div>
+            <div class="tmo-tiles" id="tm-tiles"></div>
+          </div>
+          <div class="home-h2">🚦 Semáforo de ACW <span>tocá un rango para filtrar el ranking</span></div>
+          <div class="tiers" id="tm-tiers"></div>
+          <div class="tmo-rank">
+            <div class="tr-head">
+              <div class="search" style="max-width:280px;min-width:180px"><input id="tm-q" placeholder="Buscar auxiliar…" oninput="renderTmTablero()"></div>
+              <select class="sala-select" id="tm-sort" onchange="renderTmTablero()"><option value="tmo">Ordenar por TMO</option><option value="acw">Por ACW</option><option value="att">Por ATT</option><option value="hold">Por HOLD</option><option value="llam">Por llamados</option><option value="nom">A → Z</option></select>
+              <span style="font-size:11.5px;color:var(--muted);margin-left:auto" class="tmo-leg"><span><i style="background:var(--att)"></i>ATT habla</span><span><i style="background:var(--acw)"></i>ACW post-llamada</span><span><i style="background:var(--hold)"></i>HOLD espera</span><span>│ promedio CAT</span></span>
+            </div>
+            <div id="tm-rank"></div>
+          </div>
+          <div class="otras" id="tm-otras"></div>
+        </div>
+
+        <div id="tm-carga" style="display:none">
+          <div class="ld-help">
+            <span>✍️ Escribí los tiempos como <b>m:ss</b> (ej. 3:43). Se guarda solo al salir de cada casillero.</span>
+            <div class="tb-spacer"></div>
+            <button class="btn" id="tm-copy" onclick="tmCopyPrev()">📑 Copiar tareas del mes anterior</button>
+            <button class="btn primary" onclick="tmOpenPaste()">📋 Pegar desde la planilla</button>
+          </div>
+          <div class="ld-help"><div class="search" style="max-width:280px"><input id="tm-lq" placeholder="Buscar auxiliar…" oninput="renderTmCarga()"></div>
+            <select class="sala-select" id="tm-lf" onchange="renderTmCarga()"><option value="">Todos</option><option value="si">Solo los que toman TMO</option><option value="no">Solo en otra tarea</option><option value="falta">Les falta cargar</option></select>
+            <span id="tm-lcount"></span></div>
+          <div class="ld-wrap"><table class="ld" id="tm-ld"></table></div>
+        </div>
+
+        <div id="tm-evo" style="display:none">
+          <div class="evo"><div class="evo-head"><div class="evo-title">TMO del CAT mes a mes</div><div class="evo-hint">ATT + ACW + HOLD · tocá un mes para verlo</div></div><div class="evo-bars" id="tm-evo-bars" style="height:150px"></div></div>
+          <div class="home-h2">🔥 Mapa de calor por auxiliar <span>verde: debajo del promedio del CAT · rojo: arriba</span></div>
+          <div class="ld-wrap" style="padding:8px"><table class="ev-heat" id="tm-heat"></table></div>
         </div>
       </section>
 
@@ -744,6 +880,18 @@ button,input,select,textarea{font-family:inherit;}
   </div>
 </div>
 
+<div class="overlay" id="m-paste" onclick="if(event.target===this)closeModal('m-paste')">
+  <div class="modal" style="max-width:640px">
+    <div class="m-head"><div><h3>📋 Pegar desde la planilla</h3><div class="m-sub" id="tp-sub"></div></div><button class="m-close" onclick="closeModal('m-paste')">✕</button></div>
+    <div class="m-body">
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.5">Copiá las filas de tu planilla (desde <b>Leg.</b> hasta <b>CANT. LLAMADOS</b> u <b>OBSERVACIONES</b>) y pegalas acá. Reconozco a cada auxiliar por legajo o por nombre, y tomo ATT, ACW, HOLD y llamados.</div>
+      <textarea class="paste-area" id="tp-text" placeholder="3099	Benitez, Sebastian	03/10/2022	31/10/2026	0	03:43:00	06:23:00	03:34:00	13:40:00	312" oninput="tmParsePaste()"></textarea>
+      <div class="pv" id="tp-prev" style="display:none"></div>
+    </div>
+    <div class="m-foot"><button class="btn" onclick="closeModal('m-paste')">Cancelar</button><button class="btn primary" id="tp-go" disabled onclick="tmImportPaste()">Importar</button></div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -812,6 +960,7 @@ function setSave(kind, txt){
   document.getElementById('ss-txt').textContent = txt;
 }
 function refreshSaveState(){
+  try { if (typeof tmPendGet === 'function' && Object.keys(tmPendGet()).length && !SAVE.busy){ const n = Object.keys(tmPendGet()).length; return setSave('warn', `${n} pendiente${n>1?'s':''} · reintentando`); } } catch {}
   const pend = outboxGet().length;
   if (SAVE.busy) setSave('busy', 'Guardando…');
   else if (pend) setSave('warn', `${pend} pendiente${pend>1?'s':''} · reintentando`);
@@ -913,6 +1062,7 @@ function subscribeRealtime(){
   channel = sb.channel('equipo_cat_live')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'sj_llamados' }, () => { if (LL.data) loadLL(true); })
     .on('postgres_changes', { event: '*', schema: 'public', table: 'cat_novedades' }, () => { if (NV.data) loadNV(true); })
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'cat_tmo' }, p => tmRemote(p))
     .subscribe(status => setLive(status === 'SUBSCRIBED'));
   setInterval(() => { if (document.hidden) return; if (LL.data) loadLL(true); if (NV.data) loadNV(true); }, 60000); // respaldo por si se corta el tiempo real
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (LL.data) loadLL(true); if (NV.data) loadNV(true); });
@@ -928,14 +1078,14 @@ function setLive(on){
 function goView(v){
   S.view = v;
   document.querySelectorAll('.nav-item[data-view]').forEach(n => n.classList.toggle('active', n.dataset.view === v));
-  ['inicio','llamados','novedades'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
-  document.getElementById('tb-title').textContent = { inicio:'Inicio', llamados:'Llamados de atención', novedades:'Cambios de horario y ausencias' }[v];
-  document.querySelector('.tb-sub').textContent = v === 'llamados' ? `Estadísticas ${LL_YEAR} · lunes a sábado` : v === 'novedades' ? 'Quién cambia horario, quién falta y por qué · lunes a sábado' : 'Equipo CAT · Jerárquicos Salud';
+  ['inicio','llamados','novedades','tmo'].forEach(x => document.getElementById('view-'+x).style.display = x===v ? '' : 'none');
+  document.getElementById('tb-title').textContent = { inicio:'Inicio', llamados:'Llamados de atención', novedades:'Cambios de horario y ausencias', tmo:'TMO mensual' }[v];
+  document.querySelector('.tb-sub').textContent = v === 'llamados' ? `Estadísticas ${LL_YEAR} · lunes a sábado` : v === 'novedades' ? 'Quién cambia horario, quién falta y por qué · lunes a sábado' : v === 'tmo' ? 'Tiempo medio operativo = ATT + ACW + HOLD' : 'Equipo CAT · Jerárquicos Salud';
   toggleSidebar(false);
   window.scrollTo(0, 0);
-  if (v === 'novedades') loadNV(); else if (v === 'llamados') loadLL(); else { loadLL(); loadNV(); }
+  if (v === 'novedades') loadNV(); else if (v === 'llamados') loadLL(); else if (v === 'tmo') loadTM(); else { loadLL(); loadNV(); loadTM(); }
 }
-function render(){ if (S.view === 'inicio') renderHome(); else if (S.view === 'novedades') renderNV(); else renderLL(); }
+function render(){ if (S.view === 'inicio') renderHome(); else if (S.view === 'novedades') renderNV(); else if (S.view === 'tmo') renderTM(); else renderLL(); }
 
 // ═══════════════════════════════════════════════════════════════
 // LLAMADOS DE ATENCIÓN
@@ -1719,6 +1869,354 @@ async function nvExport(){
 }
 
 // ═══════════════════════════════════════════════════════════════
+// TMO MENSUAL (ATT + ACW + HOLD)
+// ═══════════════════════════════════════════════════════════════
+const TM_TAREAS = ['Atención telefónica','Atención digital','Atención telefónica 7075','Administración de bandejas','Campaña Salud','Soporte','Capacitación','Licencia / vacaciones','Otra tarea'];
+const TM_TIERS = [ // rangos de ACW, como las hojas de la planilla
+  { k:'rojo',  l:'ACW más de 4:00',  min:240, max:1e9, c:'#c0392b', bg:'rgba(231,76,60,.12)' },
+  { k:'ambar', l:'ACW 3:00 a 3:59',  min:180, max:239, c:'#b9770e', bg:'rgba(243,156,18,.15)' },
+  { k:'ama',   l:'ACW 2:45 a 2:59',  min:165, max:179, c:'#8a7a00', bg:'rgba(241,196,15,.18)' },
+  { k:'verde', l:'ACW menos de 2:45', min:0,  max:164, c:'#00a578', bg:'rgba(0,205,148,.13)' },
+];
+const TM = { data: null, mes: null, tab: 'tablero', tier: '', loading: false, rowsById: {} };
+const fmtS = s => s == null || isNaN(s) ? '–' : `${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+function parseT(v){ // "3:43", "03:43", "03:43:00" (formato planilla), "3.43", "223" (seg)
+  v = String(v || '').trim().replace(',', '.'); if (!v) return null;
+  let m = v.match(/^(\d{1,2})[:.](\d{1,2})(?:[:.]00)?$/); if (m){ const s = +m[1]*60 + +m[2]; return +m[2] < 60 ? s : NaN; }
+  m = v.match(/^(\d+)$/); if (m) return +m[1] >= 60 ? +m[1] : +m[1] * 60;
+  return NaN;
+}
+const tmoOf = r => r && r.toma_tmo && r.att_s != null && r.acw_s != null && r.hold_s != null ? r.att_s + r.acw_s + r.hold_s : null;
+const tierOf = s => TM_TIERS.find(t => s >= t.min && s <= t.max) || TM_TIERS[3];
+const tmPrevMes = m => { const [y, mm] = m.split('-').map(Number); return new Date(Date.UTC(y, mm - 2, 1)).toISOString().slice(0,7); };
+
+async function loadTM(force){
+  if (TM.data && !force){ renderTM(); return; }
+  if (TM.loading) return; TM.loading = true;
+  const all = []; let from = 0;
+  while (true){
+    const { data, error } = await sb.from('cat_tmo').select('*').order('id').range(from, from + 999);
+    if (error){ TM.loading = false; toast('No se pudo cargar el TMO', 'err'); return; }
+    all.push(...data); if (data.length < 1000) break; from += 1000;
+  }
+  const cq = await sb.from('sj_colaboradores').select('nombre,activo,legajo,ingreso').order('nombre');
+  if (!cq.error){ LL.colabs = cq.data; document.getElementById('la-colabs').innerHTML = cq.data.filter(c => c.activo).map(c => `<option value="${esc(c.nombre)}">`).join(''); }
+  TM.data = all; TM.loading = false;
+  if (!TM.mes){ const ms = [...new Set(all.map(r => r.mes))].sort(); TM.mes = ms.pop() || tmPrevMes(todayStr().slice(0,7) + '-01'.slice(0,0)); }
+  tmApplyPending();
+  render();
+}
+function tmRemote(p){
+  if (!TM.data) return;
+  const r = p.new; if (!r || !r.id) return;
+  const i = TM.data.findIndex(x => x.id === r.id);
+  if (i >= 0){ if (TM.data[i].updated_at !== r.updated_at){ TM.data[i] = r; tmRenderSoft(r); } }
+  else { TM.data.push(r); tmRenderSoft(r); }
+}
+function tmRenderSoft(r){ // no re-dibujar la tabla de carga mientras alguien escribe
+  if (S.view !== 'tmo') return;
+  if (TM.tab === 'carga'){ const a = document.activeElement; if (a && a.closest && a.closest('#tm-ld')) return tmRefreshRow(r.colaborador); renderTmCarga(); }
+  else render();
+}
+function tmTab(t){
+  TM.tab = t;
+  document.querySelectorAll('#tm-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  ['tablero','carga','evo'].forEach(x => document.getElementById('tm-' + x).style.display = x === t ? '' : 'none');
+  renderTM();
+}
+function tmShift(n){ const [y, m] = TM.mes.split('-').map(Number); TM.mes = new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0,7); TM.tier = ''; renderTM(); }
+function renderTM(){
+  if (!TM.data) return;
+  if (S.view === 'inicio') return renderHome();
+  if (S.view !== 'tmo') return;
+  document.getElementById('tm-month').textContent = mesLbl(TM.mes);
+  if (TM.tab === 'tablero') renderTmTablero(); else if (TM.tab === 'carga') renderTmCarga(); else renderTmEvo();
+}
+function tmStats(mes){
+  const rs = TM.data.filter(r => r.mes === mes), con = rs.filter(r => tmoOf(r) != null);
+  const avg = k => con.length ? con.reduce((a, r) => a + r[k], 0) / con.length : null;
+  const llam = con.reduce((a, r) => a + (r.llamados || 0), 0);
+  const wtmo = llam ? con.reduce((a, r) => a + tmoOf(r) * (r.llamados || 0), 0) / llam : null;
+  const att = avg('att_s'), acw = avg('acw_s'), hold = avg('hold_s');
+  return { rs, con, att, acw, hold, tmo: att == null ? null : att + acw + hold, wtmo, llam, otras: rs.filter(r => tmoOf(r) == null) };
+}
+
+// ---- Tablero ----
+function renderTmTablero(){
+  const st = tmStats(TM.mes), pv = tmStats(tmPrevMes(TM.mes));
+  const big = document.getElementById('tm-big');
+  if (!st.con.length){
+    big.innerHTML = `<div class="tb-l">TMO del CAT · ${mesLbl(TM.mes)}</div><div class="tb-v">–</div><div class="tb-d">Todavía no hay tiempos cargados para este mes.</div><button class="btn" style="margin-top:14px" onclick="tmTab('carga')">✏️ Cargar el mes</button>`;
+    ['tm-tiles','tm-tiers','tm-rank','tm-otras'].forEach(id => document.getElementById(id).innerHTML = ''); return;
+  }
+  const d = pv.tmo != null ? st.tmo - pv.tmo : null;
+  const pc = k => Math.round(st[k] / st.tmo * 100);
+  big.innerHTML = `<div class="tb-l">TMO del CAT · ${mesLbl(TM.mes)}</div>
+    <div class="tb-v">${fmtS(st.tmo)}<small>min por llamada</small></div>
+    <div class="tb-d">${d != null ? `<span class="tmo-delta">${d > 0 ? '▲ +' : d < 0 ? '▼ −' : '= '}${fmtS(Math.abs(d))} vs ${mesLbl(pv.rs[0].mes, true)}</span> ` : ''} Ponderado por llamados: <b>${fmtS(st.wtmo)}</b></div>
+    <div class="tmo-comp"><div style="width:${pc('att')}%;background:var(--att)"></div><div style="width:${pc('acw')}%;background:var(--acw)"></div><div style="width:${pc('hold')}%;background:var(--hold)"></div></div>
+    <div class="tmo-leg"><span><i style="background:var(--att)"></i>ATT <b>${fmtS(st.att)}</b> · ${pc('att')}%</span><span><i style="background:var(--acw)"></i>ACW <b>${fmtS(st.acw)}</b> · ${pc('acw')}%</span><span><i style="background:var(--hold)"></i>HOLD <b>${fmtS(st.hold)}</b> · ${pc('hold')}%</span></div>`;
+  const dl = (a, b) => a != null && b != null ? (a > b ? `<span class="up">▲ ${fmtS(a-b)}</span>` : a < b ? `<span class="down">▼ ${fmtS(b-a)}</span>` : '=') : '';
+  document.getElementById('tm-tiles').innerHTML = `
+    <div class="tmo-tile"><div class="tt-l">📞 Llamados atendidos</div><div class="tt-v">${st.llam.toLocaleString('es-AR')}</div><div class="tt-s">${pv.llam ? (st.llam >= pv.llam ? '▲ ' : '▼ ') + Math.abs(st.llam - pv.llam).toLocaleString('es-AR') + ' vs mes anterior' : '&nbsp;'}</div></div>
+    <div class="tmo-tile"><div class="tt-l">🎧 Toman TMO</div><div class="tt-v">${st.con.length}</div><div class="tt-s">${st.otras.length} en otra tarea (no cuentan)</div></div>
+    <div class="tmo-tile"><div class="tt-l">🗣️ ATT · hablando</div><div class="tt-v" style="color:var(--att)">${fmtS(st.att)}</div><div class="tt-s">${dl(st.att, pv.att)}&nbsp;</div></div>
+    <div class="tmo-tile"><div class="tt-l">📝 ACW · post-llamada</div><div class="tt-v" style="color:var(--acw)">${fmtS(st.acw)}</div><div class="tt-s">${dl(st.acw, pv.acw)}&nbsp;</div></div>`;
+  document.getElementById('tm-tiers').innerHTML = TM_TIERS.map(t => { const n = st.con.filter(r => tierOf(r.acw_s).k === t.k).length;
+    return `<div class="tier ${TM.tier===t.k?'sel':''}" style="--tc:${t.c};--tbg:${t.bg}" onclick="TM.tier=TM.tier==='${t.k}'?'':'${t.k}';renderTmTablero()"><div class="ti-v">${n}</div><div class="ti-l">${t.l}</div><div class="ti-s">${Math.round(n/st.con.length*100)}% de los auxiliares</div></div>`; }).join('');
+  const q = normTxt(document.getElementById('tm-q').value.trim()), sort = document.getElementById('tm-sort').value;
+  let list = st.con.filter(r => (!TM.tier || tierOf(r.acw_s).k === TM.tier) && (!q || normTxt(r.colaborador).includes(q)));
+  const key = { tmo: r => -tmoOf(r), acw: r => -r.acw_s, att: r => -r.att_s, hold: r => -r.hold_s, llam: r => -(r.llamados || 0) }[sort];
+  list.sort((a, b) => sort === 'nom' ? a.colaborador.localeCompare(b.colaborador) : key(a) - key(b) || a.colaborador.localeCompare(b.colaborador));
+  const mx = Math.max(...st.con.map(tmoOf)) * 1.02, full = list.length;
+  if (!TM.verTodos && !q && !TM.tier) list = list.slice(0, 20);
+  document.getElementById('tm-rank').innerHTML = (list.length ? list.map((r, i) => { const t = tierOf(r.acw_s), T = tmoOf(r), nn = esc(r.colaborador).replace(/'/g, "\\'");
+    return `<div class="tr-row" onclick="tmDetail('${nn}')" title="ATT ${fmtS(r.att_s)} · ACW ${fmtS(r.acw_s)} · HOLD ${fmtS(r.hold_s)}">
+      <span class="rank">${i+1}</span>
+      <div><div class="cname" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.colaborador)}</div>${r.observacion ? `<div style="font-size:10.5px;color:var(--muted)">${esc(r.observacion)}</div>` : ''}</div>
+      <div class="tr-bar"><div style="width:${r.att_s/mx*100}%;background:var(--att)"></div><div style="width:${r.acw_s/mx*100}%;background:var(--acw)"></div><div style="width:${r.hold_s/mx*100}%;background:var(--hold)"></div><span class="tr-avg" style="left:${st.tmo/mx*100}%"></span></div>
+      <span class="acw-b" style="--tc:${t.c};--tbg:${t.bg}" title="ACW">${fmtS(r.acw_s)}</span>
+      <span class="tr-tmo" style="color:${T > st.tmo * 1.1 ? '#c0392b' : T < st.tmo * 0.9 ? 'var(--avanza-md)' : 'var(--text)'}">${fmtS(T)}</span>
+      <span class="tr-n">${r.llamados != null ? r.llamados + ' 📞' : ''}</span></div>`; }).join('') : '<div class="ll-empty">Nadie en este filtro.</div>')
+    + (list.length < full ? `<div class="rk-more" style="text-align:center;cursor:pointer" onclick="TM.verTodos=1;renderTmTablero()">Ver los ${full} auxiliares ↓</div>` : TM.verTodos && full > 20 && !q && !TM.tier ? `<div class="rk-more" style="text-align:center;cursor:pointer" onclick="TM.verTodos=0;renderTmTablero()">Mostrar solo los primeros 20 ↑</div>` : '');
+  const grp = {}; st.otras.forEach(r => { const k = r.toma_tmo ? 'Les falta cargar el TMO' : r.tarea === 'Atención telefónica' ? 'Sin TMO este mes' : r.tarea; (grp[k] = grp[k] || []).push(r.colaborador); });
+  document.getElementById('tm-otras').innerHTML = Object.keys(grp).length ? `<div class="home-h2" style="width:100%;margin:0">🔀 No toman TMO este mes <span>no entran en los promedios</span></div>` + Object.entries(grp).sort((a, b) => b[1].length - a[1].length).map(([k, ns]) =>
+    `<div class="otra-card"><h5>${k === 'Les falta cargar el TMO' ? '⚠️' : '🔀'} ${esc(k)} · ${ns.length}</h5><div class="oc-n">${ns.sort().map(esc).join(' · ')}</div></div>`).join('') : '';
+}
+function tmDetail(n){
+  const rs = TM.data.filter(r => r.colaborador === n).sort((a, b) => a.mes.localeCompare(b.mes));
+  const cur = rs.find(r => r.mes === TM.mes), st = tmStats(TM.mes);
+  const c = (LL.colabs || []).find(x => x.nombre === n);
+  document.getElementById('ll-d-title').textContent = n;
+  document.getElementById('ll-d-sub').textContent = [c?.legajo ? 'Legajo ' + c.legajo : '', c?.ingreso ? 'ingresó ' + fmtShort(c.ingreso) + ' ' + c.ingreso.slice(0,4) : ''].filter(Boolean).join(' · ');
+  const cmp = (k, lbl, col) => { const v = cur?.[k], a = st[k.replace('_s','')]; if (v == null || a == null) return '';
+    const d = v - a; return `<div class="det-cat" style="background:var(--bg);color:${col}"><div class="dc-n">${fmtS(v)}</div><div class="dc-l">${lbl}</div><div style="font-size:11px;font-weight:700;color:${d > 0 ? '#c0392b' : 'var(--avanza-md)'}">${d > 0 ? '+' : '−'}${fmtS(Math.abs(d))} vs CAT</div></div>`; };
+  let html = cur && tmoOf(cur) != null ? `<div class="det-cats">${cmp('att_s','ATT','var(--att)')}${cmp('acw_s','ACW','var(--acw)')}${cmp('hold_s','HOLD','var(--hold)')}
+      <div class="det-cat" style="background:#1a2340;color:#fff"><div class="dc-n">${fmtS(tmoOf(cur))}</div><div class="dc-l">TMO ${mesLbl(TM.mes, true)}</div><div style="font-size:11px;font-weight:700">${cur.llamados || 0} llamados</div></div></div>`
+    : `<div class="nv-empty" style="margin-bottom:12px">${cur ? '🔀 ' + esc(cur.tarea) + ': no toma TMO este mes.' : 'Sin datos este mes.'}</div>`;
+  const con = rs.filter(r => tmoOf(r) != null), mx = Math.max(1, ...con.map(tmoOf));
+  html += `<div class="det-month-h" style="text-transform:none">📈 Mes a mes</div>` + (rs.length ? rs.slice().reverse().map(r => { const T = tmoOf(r);
+    return `<div class="det-item"><span class="di-date" style="min-width:70px">${mesLbl(r.mes, true)}</span>${T != null ? `<div class="tr-bar" style="flex:1;height:12px"><div style="width:${r.att_s/mx*100}%;background:var(--att)"></div><div style="width:${r.acw_s/mx*100}%;background:var(--acw)"></div><div style="width:${r.hold_s/mx*100}%;background:var(--hold)"></div></div><b style="min-width:44px;text-align:right">${fmtS(T)}</b>` : `<span style="color:var(--muted)">🔀 ${esc(r.tarea)}</span>`}</div>`; }).join('') : '');
+  document.getElementById('ll-d-body').innerHTML = html;
+  openModal('m-ll');
+}
+
+// ---- Carga ----
+function tmRoster(){
+  const rs = TM.data.filter(r => r.mes === TM.mes), by = Object.fromEntries(rs.map(r => [r.colaborador, r]));
+  const names = new Set([...(LL.colabs || []).filter(c => c.activo).map(c => c.nombre), ...rs.map(r => r.colaborador)]);
+  return [...names].sort((a, b) => a.localeCompare(b)).map(n => by[n] || { mes: TM.mes, colaborador: n, tarea: 'Atención telefónica', toma_tmo: true, _nuevo: true });
+}
+function renderTmCarga(){
+  const q = normTxt(document.getElementById('tm-lq').value.trim()), f = document.getElementById('tm-lf').value;
+  const hasMes = TM.data.some(r => r.mes === TM.mes);
+  document.getElementById('tm-copy').style.display = hasMes ? 'none' : '';
+  let rows = tmRoster().filter(r => !q || normTxt(r.colaborador).includes(q));
+  if (f === 'si') rows = rows.filter(r => r.toma_tmo); if (f === 'no') rows = rows.filter(r => !r.toma_tmo);
+  if (f === 'falta') rows = rows.filter(r => r.toma_tmo && tmoOf(r) == null);
+  const all = tmRoster(), falta = all.filter(r => r.toma_tmo && tmoOf(r) == null).length;
+  document.getElementById('tm-lcount').innerHTML = `<b>${all.filter(r => tmoOf(r) != null).length}</b> con TMO · <b>${all.filter(r => !r.toma_tmo).length}</b> en otra tarea${falta ? ` · <span style="color:#c0392b;font-weight:700">${falta} sin cargar</span>` : ' · ✅ completo'}`;
+  const comp = (LL.colabs || []);
+  document.getElementById('tm-ld').innerHTML = `<thead><tr><th style="width:22px"></th><th>Auxiliar</th><th>Tarea del mes</th><th title="Si está apagado, no entra en el TMO">Toma TMO</th><th style="text-align:center">ATT</th><th style="text-align:center">ACW</th><th style="text-align:center">HOLD</th><th style="text-align:center">TMO</th><th style="text-align:center">Llamados</th><th>Observación</th></tr></thead><tbody>` +
+    rows.map(r => tmRowHtml(r, comp)).join('') + '</tbody>';
+}
+function tmRowHtml(r, comp){
+  const k = esc(r.colaborador).replace(/'/g, "\\'"), on = r.toma_tmo, c = comp.find(x => x.nombre === r.colaborador);
+  const pend = tmPendGet()[TM.mes + '|' + r.colaborador];
+  const inp = (fld, cls, val) => `<input class="${cls}" ${on ? '' : 'disabled'} value="${val ?? ''}" data-f="${fld}" placeholder="${on ? (cls === 't' ? 'm:ss' : '0') : '—'}" onchange="tmEdit('${k}',this)" onkeydown="tmKey(event)">`;
+  return `<tr class="${on ? '' : 'off'}" data-n="${esc(r.colaborador)}">
+    <td class="st" id="st-${tmId(r.colaborador)}">${pend ? '⏳' : r._nuevo ? '' : '✓'}</td>
+    <td><div class="ld-name">${esc(r.colaborador)}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div></td>
+    <td><select data-f="tarea" onchange="tmEdit('${k}',this)">${TM_TAREAS.map(t => `<option ${t === r.tarea ? 'selected' : ''}>${t}</option>`).join('')}${TM_TAREAS.includes(r.tarea) ? '' : `<option selected>${esc(r.tarea)}</option>`}</select></td>
+    <td><button class="tog ${on ? 'on' : ''}" data-f="toma_tmo" onclick="tmEdit('${k}',this)" title="${on ? 'Toma TMO' : 'No toma TMO'}"></button></td>
+    <td>${inp('att_s','t', r.att_s != null ? fmtS(r.att_s) : '')}</td><td>${inp('acw_s','t', r.acw_s != null ? fmtS(r.acw_s) : '')}</td><td>${inp('hold_s','t', r.hold_s != null ? fmtS(r.hold_s) : '')}</td>
+    <td class="tmo-auto">${on ? fmtS(tmoOf(r)) : '<span style="color:var(--muted);font-weight:600;font-size:11px">no toma</span>'}</td>
+    <td>${inp('llamados','n', r.llamados ?? '')}</td>
+    <td><input data-f="observacion" value="${esc(r.observacion || '')}" placeholder="Ej: Soporte, licencia 10 días…" onchange="tmEdit('${k}',this)" onkeydown="tmKey(event)"></td></tr>`;
+}
+const tmId = n => 'r' + Array.from(n).reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+function tmKey(e){ // Enter = bajar a la fila siguiente, mismo casillero (como en Excel)
+  if (e.key !== 'Enter') return; e.preventDefault();
+  const td = e.target.closest('td'), tr = td.parentElement, idx = [...tr.children].indexOf(td);
+  let nx = tr.nextElementSibling; while (nx && nx.children[idx].querySelector('input:disabled')) nx = nx.nextElementSibling;
+  e.target.blur(); if (nx) nx.children[idx].querySelector('input,select')?.focus();
+}
+function tmRefreshRow(n){
+  const tr = document.querySelector(`#tm-ld tr[data-n="${CSS.escape(n)}"]`); if (!tr) return;
+  const r = tmRoster().find(x => x.colaborador === n); if (!r) return;
+  const a = document.activeElement, f = a && tr.contains(a) ? a.dataset.f : null;
+  tr.outerHTML = tmRowHtml(r, LL.colabs || []);
+  if (f) document.querySelector(`#tm-ld tr[data-n="${CSS.escape(n)}"] [data-f="${f}"]`)?.focus();
+}
+// cambios pendientes (si se corta internet quedan en el dispositivo y se reintentan)
+function tmPendGet(){ try { return JSON.parse(localStorage.getItem('cat_tmo_pend') || '{}'); } catch { return {}; } }
+function tmPendSet(o){ try { localStorage.setItem('cat_tmo_pend', JSON.stringify(o)); } catch {} refreshSaveState(); }
+function tmApplyPending(){ const p = tmPendGet(); Object.values(p).forEach(x => { const r = TM.data.find(y => y.mes === x.mes && y.colaborador === x.colaborador); if (r) Object.assign(r, x.patch); else TM.data.push({ mes: x.mes, colaborador: x.colaborador, tarea: 'Atención telefónica', toma_tmo: true, ...x.patch, _pend: true }); }); }
+function tmEdit(n, el){
+  if (!S.user) return showWho();
+  const f = el.dataset.f; let v;
+  if (f === 'toma_tmo') v = !el.classList.contains('on');
+  else if (['att_s','acw_s','hold_s'].includes(f)){ v = parseT(el.value); if (Number.isNaN(v) || (v != null && v > 7200)){ el.classList.add('bad'); return toast('Tiempo no válido: escribilo como m:ss (ej. 3:43)', 'err'); } el.classList.remove('bad'); }
+  else if (f === 'llamados'){ v = el.value.trim() === '' ? null : parseInt(el.value, 10); if (Number.isNaN(v) || v < 0){ el.classList.add('bad'); return toast('Llamados: poné un número', 'err'); } el.classList.remove('bad'); }
+  else v = el.value.trim() || null;
+  const patch = { [f]: v };
+  if (f === 'tarea') patch.toma_tmo = v === 'Atención telefónica'; // otra tarea = no toma TMO (se puede volver a prender con el interruptor)
+  tmQueue(n, TM.mes, patch);
+}
+function tmQueue(n, mes, patch){
+  const key = mes + '|' + n, p = tmPendGet();
+  let r = TM.data.find(x => x.mes === mes && x.colaborador === n);
+  p[key] = { mes, colaborador: n, patch: { ...(p[key]?.patch || {}), ...patch }, stamp: p[key]?.stamp ?? r?.updated_at ?? null, id: p[key]?.id ?? r?.id ?? null };
+  tmPendSet(p);
+  if (r) Object.assign(r, patch); else { r = { mes, colaborador: n, tarea: 'Atención telefónica', toma_tmo: true, ...patch }; TM.data.push(r); }
+  if (S.view === 'tmo' && TM.tab === 'carga') tmRefreshRow(n);
+  clearTimeout(TM._t); TM._t = setTimeout(tmFlush, 250);
+}
+let tmFlushing = false;
+async function tmFlush(){
+  if (tmFlushing) return; tmFlushing = true;
+  try {
+    for (const [key, x] of Object.entries(tmPendGet())){
+      const c = (LL.colabs || []).find(y => y.nombre === x.colaborador);
+      const body = { ...x.patch, editado_por: S.user || 'desconocido' };
+      let r;
+      if (x.id){
+        // bloqueo optimista: si otro lo cambió mientras tanto, no lo piso
+        r = await withRetry(() => sb.from('cat_tmo').update(body).eq('id', x.id).eq('updated_at', x.stamp).select('*'));
+        if (!r.error && (!r.data || !r.data.length)){
+          const fr = await withRetry(() => sb.from('cat_tmo').select('*').eq('id', x.id));
+          if (fr.data && fr.data[0]){
+            const srv = fr.data[0];
+            // reintenta sólo con lo que cambiaste vos, sobre la versión nueva
+            r = await withRetry(() => sb.from('cat_tmo').update(body).eq('id', x.id).eq('updated_at', srv.updated_at).select('*'));
+            if (srv.editado_por && srv.editado_por !== S.user) toast(`${firstName(srv.editado_por)} también estaba editando a ${x.colaborador}: se guardó tu cambio sin borrar el suyo.`, '');
+          }
+        }
+      } else {
+        r = await withRetry(() => sb.from('cat_tmo').insert({ mes: x.mes, colaborador: x.colaborador, legajo: c?.legajo || null, tarea: 'Atención telefónica', toma_tmo: true, ...body }).select('*'));
+        if (r.error && r.error.code === '23505'){ // otro lo creó recién: actualizo esa fila
+          const fr = await withRetry(() => sb.from('cat_tmo').select('*').eq('mes', x.mes).eq('colaborador', x.colaborador));
+          if (fr.data && fr.data[0]) r = await withRetry(() => sb.from('cat_tmo').update(body).eq('id', fr.data[0].id).select('*'));
+        }
+      }
+      if (r.error){
+        if (retryable(r.error)) break; // sin conexión: queda pendiente
+        const p = tmPendGet(); delete p[key]; tmPendSet(p);
+        toast(`No se pudo guardar ${x.colaborador}: ${r.error.message}`, 'err'); continue;
+      }
+      const row = r.data && r.data[0];
+      const p = tmPendGet();
+      if (p[key] && JSON.stringify(p[key].patch) === JSON.stringify(x.patch)) delete p[key];
+      else if (p[key] && row){ p[key].id = row.id; p[key].stamp = row.updated_at; } // hubo otro cambio mientras guardaba
+      tmPendSet(p);
+      if (row){ const i = TM.data.findIndex(y => y.mes === row.mes && y.colaborador === row.colaborador); if (i >= 0) TM.data[i] = { ...row, ...(p[key]?.patch || {}) }; else TM.data.push(row); }
+      const st = document.getElementById('st-' + tmId(x.colaborador)); if (st) st.textContent = p[key] ? '⏳' : '✓';
+    }
+  } finally { tmFlushing = false; refreshSaveState(); if (S.view === 'tmo' && TM.tab !== 'carga') renderTM(); }
+}
+setInterval(() => { if (Object.keys(tmPendGet()).length) tmFlush(); }, 15000);
+window.addEventListener('online', tmFlush);
+async function tmCopyPrev(){
+  const pm = tmPrevMes(TM.mes), prev = TM.data.filter(r => r.mes === pm);
+  if (!prev.length) return toast(`No hay datos de ${mesLbl(pm)} para copiar`, 'err');
+  const act = new Set((LL.colabs || []).filter(c => c.activo).map(c => c.nombre));
+  prev.filter(r => act.has(r.colaborador)).forEach(r => tmQueue(r.colaborador, TM.mes, { tarea: r.tarea, toma_tmo: r.toma_tmo }));
+  renderTmCarga(); toast(`Copié las tareas de ${mesLbl(pm)}. Ahora cargá los tiempos 👇`, 'ok');
+}
+// ---- Pegar desde la planilla ----
+TM.paste = [];
+function tmOpenPaste(){ document.getElementById('tp-sub').textContent = 'Se carga en ' + mesLbl(TM.mes); document.getElementById('tp-text').value = ''; document.getElementById('tp-prev').style.display = 'none'; document.getElementById('tp-go').disabled = true; openModal('m-paste'); setTimeout(() => document.getElementById('tp-text').focus(), 60); }
+function tmParsePaste(){
+  const txt = document.getElementById('tp-text').value, colabs = LL.colabs || [];
+  const byLeg = Object.fromEntries(colabs.filter(c => c.legajo).map(c => [String(c.legajo), c.nombre]));
+  const key = s => normTxt(s).replace(/[,.´']/g, ' ').split(/\s+/).filter(Boolean);
+  TM.paste = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
+    const cells = l.split(/\t|;|\s{2,}/).map(c => c.trim()).filter(c => c !== '');
+    const times = cells.filter(c => /^\d{1,2}:\d{2}(:\d{2})?$/.test(c)).map(parseT);
+    const leg = cells.find(c => /^\d{3,5}$/.test(c));
+    const nameCell = cells.find(c => /[a-záéíóúñ]{3,}/i.test(c) && !/^\d/.test(c) && !/(soporte|campa|licen)/i.test(c));
+    let n = leg && byLeg[leg];
+    if (!n && nameCell){ const t = key(nameCell); const m = colabs.filter(c => { const k = key(c.nombre); return k[0] === t[0] && (t.length < 2 || k.includes(t[1]) || k.some(w => w.startsWith(t[1].slice(0,4)))); }); if (m.length === 1) n = m[0].nombre; }
+    const after = times.length ? cells.slice(cells.findIndex(c => /^\d{1,2}:\d{2}/.test(c)) + times.length) : [];
+    const llam = after.find(c => /^\d{1,6}$/.test(c)); const obs = after.find(c => /[a-z]{3,}/i.test(c));
+    return { raw: nameCell || l.slice(0, 30), n, att: times[0], acw: times[1], hold: times[2], llam: llam != null ? +llam : null, obs, sinTmo: times.length < 3 };
+  }).filter(x => x.n || x.raw);
+  const ok = TM.paste.filter(x => x.n);
+  document.getElementById('tp-prev').style.display = TM.paste.length ? '' : 'none';
+  document.getElementById('tp-prev').innerHTML = TM.paste.map(x => `<div>${x.n ? '<span class="ok">✓</span>' : '<span class="ko">✗</span>'}<b style="min-width:200px">${esc(x.n || x.raw)}</b>${x.sinTmo ? '<span style="color:var(--muted)">sin tiempos → queda como está</span>' : `<span>ATT ${fmtS(x.att)} · ACW ${fmtS(x.acw)} · HOLD ${fmtS(x.hold)} · <b>TMO ${fmtS(x.att + x.acw + x.hold)}</b>${x.llam != null ? ' · ' + x.llam + ' 📞' : ''}</span>`}${x.n ? '' : '<span class="ko">no lo encontré</span>'}</div>`).join('');
+  const go = document.getElementById('tp-go'); go.disabled = !ok.some(x => !x.sinTmo); go.textContent = `Importar ${ok.filter(x => !x.sinTmo).length} auxiliares`;
+}
+function tmImportPaste(){
+  const ok = TM.paste.filter(x => x.n && !x.sinTmo);
+  ok.forEach(x => tmQueue(x.n, TM.mes, { att_s: x.att, acw_s: x.acw, hold_s: x.hold, toma_tmo: true, ...(x.llam != null ? { llamados: x.llam } : {}), ...(x.obs ? { observacion: x.obs } : {}) }));
+  closeModal('m-paste'); renderTM();
+  toast(`Importados ${ok.length} auxiliares en ${mesLbl(TM.mes)} ✓`, 'ok');
+  const miss = TM.paste.filter(x => !x.n).length; if (miss) setTimeout(() => toast(`${miss} filas no se reconocieron: cargalas a mano`, 'err'), 400);
+}
+// ---- Evolución ----
+function renderTmEvo(){
+  const meses = [...new Set(TM.data.map(r => r.mes))].sort(), sts = meses.map(m => ({ m, ...tmStats(m) })).filter(s => s.con.length);
+  const mx = Math.max(1, ...sts.map(s => s.tmo));
+  document.getElementById('tm-evo-bars').innerHTML = sts.length ? sts.map(s => `<div class="evo-col ${s.m===TM.mes?'sel':''}" onclick="TM.mes='${s.m}';tmTab('tablero')" title="${mesLbl(s.m)}: TMO ${fmtS(s.tmo)}">
+    <div class="evo-n">${fmtS(s.tmo)}</div><div class="evo-stack" style="height:${s.tmo/mx*100}px;max-width:46px"><div style="height:${s.att/s.tmo*100}%;background:var(--att)"></div><div style="height:${s.acw/s.tmo*100}%;background:var(--acw)"></div><div style="height:${s.hold/s.tmo*100}%;background:var(--hold)"></div></div><div class="evo-m">${mesLbl(s.m, true)}</div></div>`).join('')
+    : '<div class="nv-empty" style="width:100%">Todavía no hay meses cargados.</div>';
+  const ms = sts.map(s => s.m).slice(-12), names = [...new Set(TM.data.filter(r => ms.includes(r.mes) && tmoOf(r) != null).map(r => r.colaborador))].sort((a, b) => a.localeCompare(b));
+  const avg = Object.fromEntries(sts.map(s => [s.m, s.tmo]));
+  const col = (v, a) => { const d = (v - a) / a; const x = Math.max(-1, Math.min(1, d / 0.25)); return x > 0 ? `rgba(231,76,60,${0.12 + x*0.55})` : `rgba(0,205,148,${0.12 + -x*0.5})`; };
+  document.getElementById('tm-heat').innerHTML = `<tr><th></th>${ms.map(m => `<th>${mesLbl(m, true)}</th>`).join('')}</tr><tr><td class="nm" style="color:var(--muted)">Promedio CAT</td>${ms.map(m => `<td style="background:var(--bg);font-weight:800">${fmtS(avg[m])}</td>`).join('')}</tr>` +
+    names.map(n => `<tr><td class="nm" style="cursor:pointer" onclick="tmDetail('${esc(n).replace(/'/g,"\\'")}')">${esc(n)}</td>${ms.map(m => { const r = TM.data.find(x => x.mes === m && x.colaborador === n), T = tmoOf(r);
+      return T != null ? `<td style="background:${col(T, avg[m])}" title="${mesLbl(m)}: ATT ${fmtS(r.att_s)} · ACW ${fmtS(r.acw_s)} · HOLD ${fmtS(r.hold_s)}">${fmtS(T)}</td>` : `<td style="color:var(--muted)">${r ? '🔀' : ''}</td>`; }).join('')}</tr>`).join('');
+}
+// ---- Excel ----
+async function tmExport(){
+  if (!TM.data) return;
+  if (!window.ExcelJS) return toast('No se pudo cargar el generador de Excel. Revisá la conexión.', 'err');
+  const wb = new ExcelJS.Workbook(), st = tmStats(TM.mes);
+  const HEAD = { type:'pattern', pattern:'solid', fgColor:{ argb:'FF1A2340' } };
+  const style = (ws, xs = 0) => { const r = ws.getRow(1); r.font = { bold:true, color:{ argb:'FFFFFFFF' } }; r.fill = HEAD; r.alignment = { vertical:'middle', horizontal:'center', wrapText:true }; r.height = 30; ws.views = [{ state:'frozen', ySplit:1, xSplit:xs }]; ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ws.columnCount } }; };
+  const tf = s => s == null ? null : s / 86400; // tiempo Excel
+  const ws = wb.addWorksheet(mesLbl(TM.mes));
+  ws.columns = [{ header:'Leg.', width:8 }, { header:'Auxiliar', width:30 }, { header:'Tarea', width:24 }, { header:'Toma TMO', width:10 }, { header:'ATT', width:9 }, { header:'ACW', width:9 }, { header:'HOLD', width:9 }, { header:'TMO', width:9 }, { header:'Cant. llamados', width:12 }, { header:'Rango ACW', width:18 }, { header:'Observaciones', width:28 }];
+  const rows = tmRoster().filter(r => !r._nuevo).sort((a, b) => (tmoOf(b) ?? -1) - (tmoOf(a) ?? -1) || a.colaborador.localeCompare(b.colaborador));
+  rows.forEach(r => { const c = (LL.colabs || []).find(x => x.nombre === r.colaborador), T = tmoOf(r), t = T != null ? tierOf(r.acw_s) : null;
+    const row = ws.addRow([c?.legajo || r.legajo || '', r.colaborador, r.tarea, r.toma_tmo ? 'Sí' : 'No', T != null ? tf(r.att_s) : null, T != null ? tf(r.acw_s) : null, T != null ? tf(r.hold_s) : null, tf(T), r.llamados, t ? t.l.replace('ACW ', '') : 'No toma TMO', r.observacion || '']);
+    [5,6,7,8].forEach(i => row.getCell(i).numFmt = '[m]:ss');
+    if (t) { row.getCell(6).fill = { type:'pattern', pattern:'solid', fgColor:{ argb:'FF' + t.c.slice(1).toUpperCase() } }; row.getCell(6).font = { color:{ argb:'FFFFFFFF' }, bold:true }; }
+    if (!r.toma_tmo) row.eachCell(cc => cc.font = { color:{ argb:'FF94A3B8' } });
+  });
+  const tot = ws.addRow(['', 'PROMEDIO CAT', '', st.con.length + ' toman TMO', tf(st.att), tf(st.acw), tf(st.hold), tf(st.tmo), st.llam, 'Ponderado: ' + fmtS(st.wtmo), '']);
+  tot.font = { bold:true }; [5,6,7,8].forEach(i => tot.getCell(i).numFmt = '[m]:ss');
+  style(ws, 2);
+  const ev = wb.addWorksheet('Evolución');
+  ev.columns = [{ header:'Mes', width:16 }, { header:'ATT', width:9 }, { header:'ACW', width:9 }, { header:'HOLD', width:9 }, { header:'TMO', width:9 }, { header:'TMO ponderado', width:13 }, { header:'Llamados', width:11 }, { header:'Toman TMO', width:11 }];
+  [...new Set(TM.data.map(r => r.mes))].sort().forEach(m => { const s = tmStats(m); if (!s.con.length) return; const row = ev.addRow([mesLbl(m), tf(s.att), tf(s.acw), tf(s.hold), tf(s.tmo), tf(s.wtmo), s.llam, s.con.length]); [2,3,4,5,6].forEach(i => row.getCell(i).numFmt = '[m]:ss'); });
+  style(ev);
+  const buf = await wb.xlsx.writeBuffer();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  a.download = `TMO_${TM.mes}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
+  toast('Excel descargado ✓', 'ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// GUARDADO MANUAL (💾 / Ctrl+S): sube lo pendiente y verifica contra el servidor
+// ═══════════════════════════════════════════════════════════════
+let manualBusy = false;
+async function manualSave(){
+  if (manualBusy) return; manualBusy = true;
+  try {
+    const a = document.activeElement; if (a && a.closest && a.closest('#tm-ld') && a.onchange) { a.blur(); }
+    await flushOutbox(); await tmFlush();
+    const pend = outboxGet().length + Object.keys(tmPendGet()).length;
+    const r = await withRetry(() => sb.from('cat_tmo').select('id').limit(1));
+    if (r.error || pend){ setSave('err', pend ? `${pend} sin subir` : 'Sin conexión'); return toast(pend ? `Quedan ${pend} cambios guardados en este dispositivo: se suben solos apenas vuelva la conexión.` : 'No hay conexión con el servidor.', 'err'); }
+    await Promise.all([LL.data ? loadLL(true) : null, NV.data ? loadNV(true) : null, TM.data ? loadTM(true) : null]);
+    const hora = hm(nowMin()); setSave('ok', 'Guardado ' + hora);
+    toast(`✓ Todo guardado y verificado con el servidor · ${hora}`, 'ok');
+  } finally { manualBusy = false; }
+}
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); manualSave(); } });
+
+// ═══════════════════════════════════════════════════════════════
 // PORTADA
 // ═══════════════════════════════════════════════════════════════
 function renderHomeToday(){
@@ -1766,7 +2264,7 @@ function renderHome(){
 // ═══════════════════════════════════════════════════════════════
 // INICIO
 // ═══════════════════════════════════════════════════════════════
-document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-ll','m-lladd','m-alert','m-nv'].forEach(closeModal); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ['m-ll','m-lladd','m-alert','m-nv','m-paste'].forEach(closeModal); });
 setInterval(() => { if (S.view === 'inicio') renderHome(); }, 60000);
 if (sessionStorage.getItem('cat_gate') === '1'){ document.getElementById('gate').style.display = 'none'; afterGate(); }
 </script>
