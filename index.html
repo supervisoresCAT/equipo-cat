@@ -660,6 +660,14 @@ body.lite-mode #btn-lite {
   color: #00966d !important;
   border-color: #00cd94 !important;
 }
+
+/* ── Mejoras operativas: Objetivo ACW 2:45, cruce Novedades->TMO y resumen 1:1 ── */
+.acw-goal-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;margin-top:3px;white-space:nowrap;}
+.acw-goal-pill.ok{background:var(--avanza-lt);color:var(--avanza-md);}
+.acw-goal-pill.over{background:var(--danger-lt);color:var(--danger);}
+.nv-cross-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--save-lt);color:#b9770e;margin-top:3px;white-space:nowrap;}
+.sup-pill-tag{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--impulsa-lt);color:var(--impulsa);margin-left:6px;vertical-align:middle;}
+
 </style>
 </head>
 <body>
@@ -822,6 +830,7 @@ body.lite-mode #btn-lite {
             <div class="pm-month" id="nv-week-lbl" style="min-width:240px;text-transform:none"></div>
             <button class="btn icon" onclick="nvShiftWeek(1)">›</button>
             <button class="btn" onclick="nvGoToday()">Hoy</button>
+            <select class="sala-select sup-filter-sel" id="nv-hoy-sup" onchange="NV.sup=this.value;renderNvHoy()"><option value="">👥 Todos los equipos</option></select>
           </div>
           <div class="nv-week" id="nv-week"></div>
           <div class="nv-day-grid">
@@ -836,7 +845,8 @@ body.lite-mode #btn-lite {
             <div class="pm-month" id="nv-pm-month"></div>
             <button class="btn icon" onclick="nvPmShift(1)">›</button>
             <button class="btn" onclick="NV.pm=todayStr().slice(0,7);renderNvPM()">Mes actual</button>
-            <div class="search" style="max-width:300px"><input id="nv-pm-q" placeholder="Buscar colaborador…" oninput="renderNvPM()"></div>
+            <select class="sala-select sup-filter-sel" id="nv-pm-sup" onchange="NV.sup=this.value;renderNvPM()"><option value="">👥 Todos los equipos</option></select>
+            <div class="search" style="max-width:260px"><input id="nv-pm-q" placeholder="Buscar colaborador…" oninput="renderNvPM()"></div>
             <label style="font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="nv-pm-solo" onchange="renderNvPM()"> Solo con novedades</label>
           </div>
           <div class="legend" id="nv-legend" style="margin-bottom:10px"></div>
@@ -848,6 +858,7 @@ body.lite-mode #btn-lite {
           <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div></div><div class="evo-bars" id="nv-evo"></div></div>
           <div class="ll-toolbar">
             <div class="search"><input id="nv-q" placeholder="Buscar colaborador…" oninput="NV.q=this.value;renderNvRes()"></div>
+            <select class="sala-select sup-filter-sel" id="nv-sup" onchange="NV.sup=this.value;renderNvRes()"><option value="">👥 Todos los equipos</option></select>
             <select class="sala-select" id="nv-mes" onchange="NV.mes=this.value;renderNvRes()"></select>
             <select class="sala-select" id="nv-tipo" onchange="NV.tipo=this.value;renderNvRes()"></select>
             <button class="btn" onclick="NV.q='';NV.mes='';NV.tipo='';document.getElementById('nv-q').value='';renderNvRes()">Limpiar filtros</button>
@@ -876,7 +887,8 @@ body.lite-mode #btn-lite {
           <div class="tiers" id="tm-tiers"></div>
           <div class="tmo-rank">
             <div class="tr-head">
-              <div class="search" style="max-width:280px;min-width:180px"><input id="tm-q" placeholder="Buscar auxiliar…" oninput="renderTmTablero()"></div>
+              <div class="search" style="max-width:240px;min-width:160px"><input id="tm-q" placeholder="Buscar auxiliar…" oninput="renderTmTablero()"></div>
+              <select class="sala-select sup-filter-sel" id="tm-sup" onchange="TM.sup=this.value;renderTmTablero()"><option value="">👥 Todos los equipos</option></select>
               <select class="sala-select" id="tm-sort" onchange="renderTmTablero()"><option value="tmo">Ordenar por TMO</option><option value="acw">Por ACW</option><option value="att">Por ATT</option><option value="hold">Por HOLD</option><option value="llam">Por llamados</option><option value="nom">A → Z</option></select>
               <span style="font-size:11.5px;color:var(--muted);margin-left:auto" class="tmo-leg"><span><i style="background:var(--att)"></i>ATT habla</span><span><i style="background:var(--acw)"></i>ACW post-llamada</span><span><i style="background:var(--hold)"></i>HOLD espera</span><span>│ promedio CAT</span></span>
             </div>
@@ -892,7 +904,8 @@ body.lite-mode #btn-lite {
             <button class="btn" id="tm-copy" onclick="tmCopyPrev()">📑 Copiar tareas del mes anterior</button>
             <button class="btn primary" onclick="tmOpenPaste()">📋 Pegar desde la planilla</button>
           </div>
-          <div class="ld-help"><div class="search" style="max-width:280px"><input id="tm-lq" placeholder="Buscar auxiliar…" oninput="renderTmCarga()"></div>
+          <div class="ld-help"><div class="search" style="max-width:240px"><input id="tm-lq" placeholder="Buscar auxiliar…" oninput="renderTmCarga()"></div>
+            <select class="sala-select sup-filter-sel" id="tm-lsup" onchange="TM.sup=this.value;renderTmCarga()"><option value="">👥 Todos los equipos</option></select>
             <select class="sala-select" id="tm-lf" onchange="renderTmCarga()"><option value="">Todos</option><option value="si">Solo los que toman TMO</option><option value="no">Solo en otra tarea</option><option value="falta">Les falta cargar</option></select>
             <span id="tm-lcount"></span></div>
           <div class="tleg" id="tm-tleg"></div>
@@ -921,7 +934,8 @@ body.lite-mode #btn-lite {
             <button class="btn icon" onclick="pmShift(1)">›</button>
             <button class="btn" onclick="pmToday()">Mes actual</button>
             <span id="pm-badge"></span>
-            <div class="search" style="max-width:300px"><input id="pm-q" placeholder="Buscar colaborador…" oninput="renderPM()"></div>
+            <select class="sala-select sup-filter-sel" id="pm-sup" onchange="renderPM()"><option value="">👥 Todos los equipos</option></select>
+            <div class="search" style="max-width:260px"><input id="pm-q" placeholder="Buscar colaborador…" oninput="renderPM()"></div>
             <label style="font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="pm-solo" onchange="renderPM()"> Solo con llamados</label>
             <div class="tb-spacer"></div>
             <button class="btn" onclick="pmAddColab()">＋ Colaborador</button>
@@ -947,6 +961,7 @@ body.lite-mode #btn-lite {
         <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div><div class="ll-count" id="ll-legend"></div></div><div class="evo-bars" id="ll-evo"></div></div>
         <div class="ll-toolbar">
           <div class="search"><input id="ll-q" placeholder="Buscar colaborador…" oninput="LL.q=this.value;renderLL()"></div>
+          <select class="sala-select sup-filter-sel" id="ll-sup" onchange="LL.sup=this.value;renderLL()"><option value="">👥 Todos los equipos</option></select>
           <select class="sala-select" id="ll-mes" onchange="LL.mes=this.value;renderLL()"></select>
           <select class="sala-select" id="ll-ord" onchange="LL.sort=this.value;LL.dir=this.value==='nombre'?1:-1;renderLL()">
             <option value="total">Ordenar: más llamados</option><option value="nombre">Ordenar: A → Z</option><option value="ultimo">Ordenar: más reciente</option>
@@ -1199,10 +1214,61 @@ async function addPersona(){
 // ═══════════════════════════════════════════════════════════════
 // DATOS
 // ═══════════════════════════════════════════════════════════════
+const EQUIPOS_FALLBACK = {
+  'Lumila Perri': ['Melina Pérez','Gianfranco Gallini','Federico Dayer','Valentina Rodriguez','Yenit Culcuy','Romina Benelli','Agostina Almiron','Ivana Cosimano','Lorena Zeballos'],
+  'Ximena Epelbaum': ['Catalina Unno','Andrea Ziganorsky','Milagros Masjoan','Laura Gottig','Joaquín Gaitán','Maykon Maciel','Ignacio Castillo','Valeria Claussen','Alan Chantiri','Sofía Faccioli'],
+  'Jesica Carrasco': ['Mateo Ocanto','Agostina Villarreal','Sebastián Riquelme','Flavia Barduca','Giuliana Menotti','Santiago Lanteri','Lorenzo García','Carolina Ayala','Paula Pascuale','Gisela Alvado'],
+  'Fabricio Figueroa': ['Alexis Gómez','Victoria Gálvez','Juan Pablo Fernández','Yamile Mourello','Macarena Redigonda','Maira Andreu','Ximena Romero','Fabricio Maggi','Priscila Romero','Nicolás Jovellano'],
+  'Alejandra Sosa': ['Eugenia Navarro','Melisa Fazzino','Solana Laperchia','Germán Perri','Nicolás Fernández','Jesica Grassi','Cecilia Aguilar','Caterina Dandrea','Natalia Bode','Sheila Ruiz Díaz'],
+  'Martin Paravan': ['Flavia Schmidt','Alejandro Schiavetti','Abril Cámara','Giuliana Beltramo','Karin Schmidalter','Marco Sozio','Bruno Prieto','Nicolás Payero','Fausto Patiño','Tatiana Rivolta'],
+  'Gisela Spies': ['Mario Garamendi','Iara Montero','Rocío Díaz','Sol Acosta','Rocío Macaudiere','Franco Giudice','Astrid Schneider','Ezequiel Spilotti','Julieta Jose','Agustina Eguiazu'],
+  'David Leiva': ['Facundo Ravelo','Natalia Machado','Martín Bolívar','Nahuel Martínez','Melisa Scatolini','Camila Capaldi','Valeria Barroso','Florencia Muga','Paula Fernández','Jonatan Murolo'],
+  'Sol Celli': ['Ángeles Gonzales','Antonella Zapacostta','Gastón Sarina','Maximiliano Khoury','Belén Carello','Julieta Viñas','Cristian Romero','Nair Elías','Julieta Basabe','Florencia Jaure'],
+  'Marcos Cortella': ['Bautista Courault','Ayelén Zini','Delfina Courault','Soledad Dusso','Valentina Rubiolo','Clementina Pierini','Rocío Ludueña','Sybela Franco'],
+  'Yanina Pacheco': ['Tatiana Antonini','Milagros Venturino','Abril Tallafer','Florencia Giavelli','Andrea Maurenzi','Evelina Dinapoli','Juan P. Fernández','Sebastián Benítez','Gerónimo Sovrano','Brisa Romagnoli'],
+  'Victoria Palombizio': ['Stefania Alberti','Gonzalo Yieff','Micaela Carpenzano','Victoria Mendoza','Gonzalo Armua','Fiorella Mazzolari','Bruno Regazzoni','Andrea Ortiz','Paula Carpensano','Andrea Monzón']
+};
+S.equipos = EQUIPOS_FALLBACK;
+function nameTokens(s){ return normTxt(s).replace(/[,.´']/g,' ').split(/\s+/).filter(Boolean); }
+function samePerson(a, b){
+  const ta = nameTokens(a), tb = nameTokens(b);
+  if (!ta.length || !tb.length) return false;
+  if (ta.join(' ') === tb.join(' ')) return true;
+  const setB = new Set(tb);
+  return ta.every(t => setB.has(t));
+}
+function supOfColab(colab){
+  for (const [sup, members] of Object.entries(S.equipos || {})){
+    if ((members || []).some(m => samePerson(m, colab))) return sup;
+  }
+  return '';
+}
+function inSupFilter(colab, sup){
+  if (!sup) return true;
+  const members = (S.equipos || {})[sup] || [];
+  return members.some(m => samePerson(m, colab));
+}
+function populateSupSelects(){
+  const sups = Object.keys(S.equipos || {}).sort((a,b) => a.localeCompare(b));
+  const opts = '<option value="">👥 Todos los equipos</option>' + sups.map(s => `<option value="${esc(s)}">👤 ${esc(s)}</option>`).join('');
+  document.querySelectorAll('.sup-filter-sel').forEach(sel => {
+    const cur = sel.value;
+    sel.innerHTML = opts;
+    if (sups.includes(cur)) sel.value = cur;
+  });
+}
 async function loadBase(){
-  const p = await sb.from('sala_personas').select('*').order('nombre');
+  const [p, eq] = await Promise.all([
+    sb.from('sala_personas').select('*').order('nombre'),
+    sb.from('js_dist_anual').select('key,data').in('key', ['equipos_' + LL_YEAR, 'equipos_2026'])
+  ]);
   if (p.error){ toast('Error de conexión con la base. Reintentá.', 'err'); return; }
   S.personas = p.data;
+  if (!eq.error && eq.data && eq.data.length){
+    const row = eq.data.find(r => r.key === 'equipos_' + LL_YEAR) || eq.data[0];
+    try { const parsed = JSON.parse(row.data); if (parsed && typeof parsed === 'object') S.equipos = parsed; } catch {}
+  }
+  populateSupSelects();
 }
 
 let channel = null, pollTimer = null, visBound = false;
@@ -1268,7 +1334,7 @@ const LL_CATS = [
 const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const LL_YEAR = todayStr().slice(0,4);
 function llY(y){ return (LL.data || []).filter(r => r.mes.startsWith(y || LL_YEAR)); }
-const LL = { data: null, q: '', mes: '', cat: '', sort: 'total', dir: -1, loading: false };
+const LL = { data: null, q: '', mes: '', cat: '', sup: '', sort: 'total', dir: -1, loading: false };
 function mesLbl(m, corto){ const [y, mm] = m.split('-'); const n = MESES[+mm-1]; return corto ? n.slice(0,3) + ' ' + y.slice(2) : n + ' ' + y; }
 function normTxt(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
 
@@ -1295,7 +1361,7 @@ async function loadLL(force){
   document.getElementById('ll-legend').innerHTML = LL_CATS.map(c => `<span style="display:inline-flex;align-items:center;gap:4px;margin-left:10px"><i style="width:9px;height:9px;border-radius:3px;background:${c.c};display:inline-block"></i>${c.short}</span>`).join('');
   renderLL();
 }
-function llReset(){ LL.q=''; LL.mes=''; LL.cat=''; LL.sort='total'; LL.dir=-1; document.getElementById('ll-q').value=''; document.getElementById('ll-ord').value='total'; renderLL(); }
+function llReset(){ LL.q=''; LL.mes=''; LL.cat=''; LL.sup=''; LL.sort='total'; LL.dir=-1; document.getElementById('ll-q').value=''; document.getElementById('ll-sup').value=''; document.getElementById('ll-ord').value='total'; renderLL(); }
 function llSetCat(k){ LL.cat = LL.cat === k ? '' : k; renderLL(); }
 function llSetMes(m){ LL.mes = LL.mes === m ? '' : m; renderLL(); }
 function llSort(k){ if (LL.sort === k) LL.dir *= -1; else { LL.sort = k; LL.dir = k === 'nombre' ? 1 : -1; } renderLL(); }
@@ -1309,7 +1375,8 @@ function renderLL(){
   renderAlertPanel();
   renderArchive();
   document.getElementById('ll-mes').value = LL.mes;
-  const base = llY().filter(r => !LL.mes || r.mes === LL.mes);
+  if (document.getElementById('ll-sup')) document.getElementById('ll-sup').value = LL.sup || '';
+  const base = llY().filter(r => (!LL.mes || r.mes === LL.mes) && inSupFilter(r.colaborador, LL.sup));
   const rows = base.filter(r => !LL.cat || r.categoria === LL.cat);
 
   // KPIs
@@ -1400,8 +1467,23 @@ function llDetail(nombre, year){
           ${r.nota ? `<span style="color:var(--muted);font-size:11.5px">${esc(r.nota)}</span>` : ''}
           <span class="di-q">${r.cantidad > 1 ? '×' + r.cantidad : ''}</span></div>`; }).join('') + '</div>';
   });
+  const supName = supOfColab(nombre);
+  if (supName) document.getElementById('ll-d-sub').textContent += ` · Equipo ${supName}`;
+  html += `<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn primary" onclick="llCopy1a1('${esc(nombre).replace(/'/g,"\'")}','${Y}')">📋 Copiar resumen 1:1</button></div>`;
   document.getElementById('ll-d-body').innerHTML = html;
   openModal('m-ll');
+}
+function llCopy1a1(nombre, year){
+  const Y = year || LL_YEAR;
+  const rs = llY(Y).filter(r => r.colaborador === nombre).sort((a,b) => String(a.fecha||'').localeCompare(String(b.fecha||'')));
+  const tot = rs.reduce((a,r) => a + r.cantidad, 0);
+  const byCat = LL_CATS.map(c => {
+    const n = rs.filter(r => r.categoria === c.k).reduce((a,r) => a + r.cantidad, 0);
+    return n ? `• ${c.k}: ${n}` : '';
+  }).filter(Boolean).join('\n');
+  const detalle = rs.map(r => `- ${r.fecha ? fmtShort(r.fecha) : mesLbl(r.mes, true)}: ${r.categoria}${r.cantidad>1?' (x'+r.cantidad+')':''}${r.nota ? ' — '+r.nota : ''}`).join('\n');
+  const txt = `📌 *Seguimiento 1:1 — ${nombre}* (${Y})\nTotal acumulado: ${tot} llamado${tot===1?'':'s'}\n\n*Por categoría:*\n${byCat || 'Sin registros'}\n\n*Detalle de fechas:*\n${detalle || 'Sin registros'}`;
+  navigator.clipboard.writeText(txt).then(() => toast('Resumen 1:1 copiado al portapapeles ✓', 'ok')).catch(() => toast('No se pudo copiar automáticamente', 'err'));
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -1438,6 +1520,8 @@ function renderPM(){
   let names = LL.colabs.filter(c => c.activo || totBy[c.nombre]).map(c => c.nombre);
   recs.forEach(r => { if (!names.includes(r.colaborador)) names.push(r.colaborador); });
   names.sort((a, b) => a.localeCompare(b));
+  const pmSup = document.getElementById('pm-sup')?.value || '';
+  if (pmSup) names = names.filter(n => inSupFilter(n, pmSup));
   if (q) names = names.filter(n => normTxt(n).includes(q));
   if (solo) names = names.filter(n => totBy[n]);
   const dayTot = d => recs.filter(r => r.fecha === d).reduce((a, r) => a + r.cantidad, 0);
@@ -1758,7 +1842,7 @@ const NV_TIPOS = [
 ];
 const NV_T = Object.fromEntries(NV_TIPOS.map(t => [t.k, t]));
 const NV_HORS = ['07 a 14','08 a 15','09 a 16','12 a 19','13 a 19'];
-const NV = { data: null, loading: false, tab: 'hoy', day: todayStr(), pm: todayStr().slice(0,7), q: '', mes: '', tipo: '', sel: null, verTodos: 0 };
+const NV = { data: null, loading: false, tab: 'hoy', day: todayStr(), pm: todayStr().slice(0,7), q: '', mes: '', tipo: '', sup: '', sel: null, verTodos: 0 };
 const nvSty = t => `--pc:${(NV_T[t]||NV_T.Otro).c};--pbg:${(NV_T[t]||NV_T.Otro).bg}`;
 function nvShort(r){
   if (r.tipo === 'Cambio de horario') return (r.horario || 'Horario').replace(/^0/, '').replace(' a ', '–').replace(/ a 0/, '–') + (r.flex ? '+F' : '') + (r.home ? ' 🏠' : '');
@@ -1805,7 +1889,7 @@ function renderNV(){
   if (S.view !== 'novedades') return;
   if (NV.tab === 'hoy') renderNvHoy(); else if (NV.tab === 'planilla') renderNvPM(); else renderNvRes();
 }
-const nvOf = d => NV.data.filter(r => r.fecha === d);
+const nvOf = d => NV.data.filter(r => r.fecha === d && inSupFilter(r.colaborador, NV.sup));
 
 // ---- Hoy y la semana ----
 function nvShiftWeek(n){ NV.day = addDays(weekStart(NV.day), 7 * n); renderNvHoy(); }
@@ -1850,6 +1934,7 @@ function renderNvPM(){
   let names = (LL.colabs || []).filter(c => c.activo || tot[c.nombre]).map(c => c.nombre);
   recs.forEach(r => { if (!names.includes(r.colaborador)) names.push(r.colaborador); });
   names.sort((a, b) => a.localeCompare(b));
+  if (NV.sup) names = names.filter(n => inSupFilter(n, NV.sup));
   if (q) names = names.filter(n => normTxt(n).includes(q));
   if (solo) names = names.filter(n => tot[n]);
   let html = `<thead><tr><th class="c-name">Colaborador (${names.length})</th>` + days.map(d => { const w = dow(d), n = recs.filter(r => r.fecha === d).length;
@@ -1868,7 +1953,7 @@ function renderNvPM(){
 // ---- Resumen del año ----
 function renderNvRes(){
   document.getElementById('nv-mes').value = NV.mes; document.getElementById('nv-tipo').value = NV.tipo;
-  const yr = NV.data.filter(r => r.mes.startsWith(LL_YEAR));
+  const yr = NV.data.filter(r => r.mes.startsWith(LL_YEAR) && inSupFilter(r.colaborador, NV.sup));
   const base = yr.filter(r => (!NV.mes || r.mes === NV.mes) && (!NV.tipo || r.tipo === NV.tipo));
   const by = k => base.filter(r => r.tipo === k).length;
   const main = ['Cambio de horario','Flex','Cumpleaños','Cambio con compañero','Día de estudio'];
@@ -2059,7 +2144,7 @@ const TM_TIERS = [ // rangos de ACW, como las hojas de la planilla
   { k:'ama',   l:'ACW 2:45 a 2:59',  min:165, max:179, c:'#8a7a00', bg:'rgba(241,196,15,.18)' },
   { k:'verde', l:'ACW menos de 2:45', min:0,  max:164, c:'#00a578', bg:'rgba(0,205,148,.13)' },
 ];
-const TM = { data: null, mes: null, tab: 'tablero', tier: '', loading: false, rowsById: {} };
+const TM = { data: null, mes: null, tab: 'tablero', tier: '', sup: '', loading: false, rowsById: {} };
 const fmtSeg = s => s == null || isNaN(s) ? '' : `(${Math.round(s)} s)`;
 const fmtS = s => { if (s == null || isNaN(s)) return '–'; s = Math.round(s); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
 function parseT(v){ // "3:43", "03:43", "03:43:00" (formato planilla), "3.43", "223" (seg)
@@ -2086,6 +2171,7 @@ async function loadTM(force){
   // nunca perder lo que todavía no subió: se vuelve a aplicar encima de lo que trajo el servidor
   TM.data = all; TM.loading = false;
   if (!TM.mes) TM.mes = tmPrevMes(todayStr().slice(0,7)); // a principio de mes se carga el mes que terminó
+  if (!NV.data) loadNV(true);
   tmApplyPending();
   if (tmTyping()) { tmStatusOnly(); return; } // alguien está escribiendo en la carga: no le re-dibujo la tabla
   render();
@@ -2153,7 +2239,7 @@ function renderTmTablero(){
   document.getElementById('tm-tiers').innerHTML = TM_TIERS.map(t => { const n = st.con.filter(r => tierOf(r.acw_s).k === t.k).length;
     return `<div class="tier ${TM.tier===t.k?'sel':''}" style="--tc:${t.c};--tbg:${t.bg}" onclick="TM.tier=TM.tier==='${t.k}'?'':'${t.k}';renderTmTablero()"><div class="ti-v">${n}</div><div class="ti-l">${t.l}</div><div class="ti-s">${Math.round(n/st.con.length*100)}% de los auxiliares</div></div>`; }).join('');
   const q = normTxt(document.getElementById('tm-q').value.trim()), sort = document.getElementById('tm-sort').value;
-  let list = st.con.filter(r => (!TM.tier || tierOf(r.acw_s).k === TM.tier) && (!q || normTxt(r.colaborador).includes(q)));
+  let list = st.con.filter(r => (!TM.tier || tierOf(r.acw_s).k === TM.tier) && (!q || normTxt(r.colaborador).includes(q)) && inSupFilter(r.colaborador, TM.sup));
   const key = { tmo: r => -tmoOf(r), acw: r => -r.acw_s, att: r => -r.att_s, hold: r => -r.hold_s, llam: r => -(r.llamados || 0) }[sort];
   list.sort((a, b) => sort === 'nom' ? a.colaborador.localeCompare(b.colaborador) : key(a) - key(b) || a.colaborador.localeCompare(b.colaborador));
   const mx = Math.max(...st.con.map(tmoOf)) * 1.02, full = list.length;
@@ -2199,7 +2285,7 @@ function renderTmCarga(){
   const q = normTxt(document.getElementById('tm-lq').value.trim()), f = document.getElementById('tm-lf').value;
   const hasMes = TM.data.some(r => r.mes === TM.mes);
   document.getElementById('tm-copy').style.display = hasMes ? 'none' : '';
-  let rows = tmRoster().filter(r => !q || normTxt(r.colaborador).includes(q));
+  let rows = tmRoster().filter(r => (!q || normTxt(r.colaborador).includes(q)) && inSupFilter(r.colaborador, TM.sup));
   if (f === 'si') rows = rows.filter(r => r.toma_tmo); if (f === 'no') rows = rows.filter(r => !r.toma_tmo);
   if (f === 'falta') rows = rows.filter(r => r.toma_tmo && tmoOf(r) == null);
   if (TM.ftarea) rows = rows.filter(r => r.tarea === TM.ftarea);
@@ -2212,17 +2298,37 @@ function renderTmCarga(){
   document.getElementById('tm-ld').innerHTML = `<thead><tr><th style="width:22px"></th><th>Auxiliar</th><th>Tarea del mes</th><th title="Si está apagado, no entra en el TMO">Toma TMO</th><th style="text-align:center">ATT</th><th style="text-align:center">ACW</th><th style="text-align:center">HOLD</th><th style="text-align:center">TMO</th><th style="text-align:center">Llamados</th><th>Observación</th></tr></thead><tbody>` +
     rows.map(r => tmRowHtml(r, comp)).join('') + '</tbody>';
 }
+function tmNovedadesSummary(colab, ym){
+  if (!NV.data) return '';
+  const nvs = NV.data.filter(x => x.mes === ym && samePerson(x.colaborador, colab));
+  if (!nvs.length) return '';
+  const counts = {};
+  nvs.forEach(x => counts[x.tipo] = (counts[x.tipo] || 0) + 1);
+  const parts = Object.entries(counts)
+    .filter(([t]) => ['Licencia','Día de estudio','Day off','Flex','Cumpleaños','Home office','Mudanza'].includes(t))
+    .map(([t, n]) => `${NV_T[t]?.i || '📌'} ${n}d ${t}`);
+  return parts.length ? `<div class="nv-cross-tag" title="Registrado en Horarios y ausencias este mes">${parts.slice(0,2).join(' · ')}</div>` : '';
+}
+function tmAcwGoalHtml(r){
+  if (!r.toma_tmo || r.acw_s == null) return '';
+  const diff = r.acw_s - 165; // 2:45 = 165s objetivo ACW
+  if (diff <= 0) return `<div class="acw-goal-pill ok" title="Cumple objetivo ACW ≤ 2:45">✓ Obj. 2:45 (${diff}s)</div>`;
+  return `<div class="acw-goal-pill over" title="Supera objetivo ACW 2:45 por ${diff} segundos">⚠️ +${diff}s sobre 2:45</div>`;
+}
 function tmRowHtml(r, comp){
   const k = esc(r.colaborador).replace(/'/g, "\\'"), on = r.toma_tmo, c = comp.find(x => x.nombre === r.colaborador);
   const pend = tmPendGet()[TM.mes + '|' + r.colaborador];
   const inp = (fld, cls, val) => `<input class="${cls}" ${on ? '' : 'disabled'} value="${val ?? ''}" data-f="${fld}" placeholder="${on ? (cls === 't' ? 'm:ss' : '0') : '—'}" onchange="tmEdit('${k}',this)" oninput="tmTypingSave('${k}',this)" onkeydown="tmKey(event)">`;
   const tc = tmTC(r.tarea);
+  const supTag = supOfColab(r.colaborador);
+  const nvTag = tmNovedadesSummary(r.colaborador, TM.mes);
+  const acwBadge = tmAcwGoalHtml(r);
   return `<tr class="${on ? '' : 'off'}" data-n="${esc(r.colaborador)}" style="--tc:${tc.c};--tbg:${tc.bg}">
     <td class="st" id="st-${tmId(r.colaborador)}">${pend ? '⏳' : r._nuevo ? '' : '✓'}</td>
-    <td><div class="ld-name">${esc(r.colaborador)}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div></td>
+    <td><div class="ld-name">${esc(r.colaborador)}${supTag ? `<span class="sup-pill-tag">${esc(firstName(supTag))}</span>` : ''}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div>${nvTag}</td>
     <td><select class="tsel" data-f="tarea" onchange="tmEdit('${k}',this)">${TM_TAREAS.map(t => `<option ${t === r.tarea ? 'selected' : ''} value="${t}">${tmTC(t).i} ${t}</option>`).join('')}${TM_TAREAS.includes(r.tarea) ? '' : `<option selected>${esc(r.tarea)}</option>`}</select></td>
     <td><button class="tog ${on ? 'on' : ''}" data-f="toma_tmo" onclick="tmEdit('${k}',this)" title="${on ? 'Toma TMO' : 'No toma TMO'}"></button></td>
-    <td>${inp('att_s','t', r.att_s != null ? fmtS(r.att_s) : '')}</td><td>${inp('acw_s','t', r.acw_s != null ? fmtS(r.acw_s) : '')}</td><td>${inp('hold_s','t', r.hold_s != null ? fmtS(r.hold_s) : '')}</td>
+    <td>${inp('att_s','t', r.att_s != null ? fmtS(r.att_s) : '')}</td><td>${inp('acw_s','t', r.acw_s != null ? fmtS(r.acw_s) : '')}${acwBadge}</td><td>${inp('hold_s','t', r.hold_s != null ? fmtS(r.hold_s) : '')}</td>
     <td class="tmo-auto">${on ? fmtS(tmoOf(r)) : '<span style="color:var(--muted);font-weight:600;font-size:11px">no toma</span>'}</td>
     <td>${inp('llamados','n', r.llamados ?? '')}</td>
     <td><input data-f="observacion" value="${esc(r.observacion || '')}" placeholder="Ej: Soporte, licencia 10 días…" onchange="tmEdit('${k}',this)" oninput="tmTypingSave('${k}',this)" onkeydown="tmKey(event)"></td></tr>`;
