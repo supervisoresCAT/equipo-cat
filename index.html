@@ -661,6 +661,15 @@ body.lite-mode #btn-lite {
   border-color: #00cd94 !important;
 }
 
+/* ── Filtro por equipo de Entrena2 ── */
+.hh-team{margin-top:12px;}
+.hh-sel{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 12px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;outline:none;}
+.hh-sel option{color:#1e293b;}
+.sup-filter-sel.on{border-color:var(--impulsa);background:var(--impulsa-lt);color:var(--impulsa);}
+.hh-sel.on{background:#fff;color:#1a2340;border-color:#fff;}
+.team-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 12px;margin-bottom:10px;border-radius:12px;background:var(--impulsa-lt);color:var(--impulsa);font-size:12px;font-weight:700;}
+.team-banner button{margin-left:auto;border:none;background:none;color:var(--impulsa);font-weight:800;cursor:pointer;font-size:12px;}
+
 /* ── Mejoras operativas: Objetivo ACW 2:45, cruce Novedades->TMO y resumen 1:1 ── */
 .acw-goal-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;margin-top:3px;white-space:nowrap;}
 .acw-goal-pill.ok{background:var(--avanza-lt);color:var(--avanza-md);}
@@ -764,6 +773,7 @@ body.lite-mode #btn-lite {
             <span class="hh-chip" onclick="goView('tmo')">⏱️ TMO del mes</span>
             <span class="hh-chip" onclick="goView('llamados');llTab('ranking')">🏆 Ranking mensual</span>
           </div>
+          <div class="hh-team"><select class="sup-filter-sel hh-sel" id="hh-sup" onchange="setSup(this.value)" title="Elegí tu equipo: todo el sitio se filtra por él"><option value="">👥 Todos los equipos</option></select></div>
           <div class="hh-emoji">🎧</div>
         </div>
         <div class="home-live" id="home-live"></div>
@@ -817,6 +827,7 @@ body.lite-mode #btn-lite {
 
       <!-- HORARIOS Y AUSENCIAS -->
       <section id="view-novedades" style="display:none">
+        <div class="team-banner-slot"></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <div class="ll-tabs" id="nv-tabs"><button data-tab="hoy" class="active" onclick="nvTab('hoy')">📍 Hoy y la semana</button><button data-tab="planilla" onclick="nvTab('planilla')">🗓️ Planilla mensual</button><button data-tab="resumen" onclick="nvTab('resumen')">📊 Resumen</button></div>
           <div class="tb-spacer"></div>
@@ -830,7 +841,7 @@ body.lite-mode #btn-lite {
             <div class="pm-month" id="nv-week-lbl" style="min-width:240px;text-transform:none"></div>
             <button class="btn icon" onclick="nvShiftWeek(1)">›</button>
             <button class="btn" onclick="nvGoToday()">Hoy</button>
-            <select class="sala-select sup-filter-sel" id="nv-hoy-sup" onchange="NV.sup=this.value;renderNvHoy()"><option value="">👥 Todos los equipos</option></select>
+            <select class="sala-select sup-filter-sel" id="nv-hoy-sup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
           </div>
           <div class="nv-week" id="nv-week"></div>
           <div class="nv-day-grid">
@@ -845,7 +856,7 @@ body.lite-mode #btn-lite {
             <div class="pm-month" id="nv-pm-month"></div>
             <button class="btn icon" onclick="nvPmShift(1)">›</button>
             <button class="btn" onclick="NV.pm=todayStr().slice(0,7);renderNvPM()">Mes actual</button>
-            <select class="sala-select sup-filter-sel" id="nv-pm-sup" onchange="NV.sup=this.value;renderNvPM()"><option value="">👥 Todos los equipos</option></select>
+            <select class="sala-select sup-filter-sel" id="nv-pm-sup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
             <div class="search" style="max-width:260px"><input id="nv-pm-q" placeholder="Buscar colaborador…" oninput="renderNvPM()"></div>
             <label style="font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="nv-pm-solo" onchange="renderNvPM()"> Solo con novedades</label>
           </div>
@@ -858,7 +869,7 @@ body.lite-mode #btn-lite {
           <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div></div><div class="evo-bars" id="nv-evo"></div></div>
           <div class="ll-toolbar">
             <div class="search"><input id="nv-q" placeholder="Buscar colaborador…" oninput="NV.q=this.value;renderNvRes()"></div>
-            <select class="sala-select sup-filter-sel" id="nv-sup" onchange="NV.sup=this.value;renderNvRes()"><option value="">👥 Todos los equipos</option></select>
+            <select class="sala-select sup-filter-sel" id="nv-sup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
             <select class="sala-select" id="nv-mes" onchange="NV.mes=this.value;renderNvRes()"></select>
             <select class="sala-select" id="nv-tipo" onchange="NV.tipo=this.value;renderNvRes()"></select>
             <button class="btn" onclick="NV.q='';NV.mes='';NV.tipo='';document.getElementById('nv-q').value='';renderNvRes()">Limpiar filtros</button>
@@ -869,6 +880,7 @@ body.lite-mode #btn-lite {
 
       <!-- TMO MENSUAL -->
       <section id="view-tmo" style="display:none">
+        <div class="team-banner-slot"></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
           <div class="ll-tabs" id="tm-tabs" style="margin:0"><button data-tab="tablero" class="active" onclick="tmTab('tablero')">📊 Tablero</button><button data-tab="carga" onclick="tmTab('carga')">✏️ Carga del mes</button><button data-tab="evo" onclick="tmTab('evo')">📈 Evolución</button></div>
           <div class="tb-spacer"></div>
@@ -888,7 +900,7 @@ body.lite-mode #btn-lite {
           <div class="tmo-rank">
             <div class="tr-head">
               <div class="search" style="max-width:240px;min-width:160px"><input id="tm-q" placeholder="Buscar auxiliar…" oninput="renderTmTablero()"></div>
-              <select class="sala-select sup-filter-sel" id="tm-sup" onchange="TM.sup=this.value;renderTmTablero()"><option value="">👥 Todos los equipos</option></select>
+              <select class="sala-select sup-filter-sel" id="tm-sup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
               <select class="sala-select" id="tm-sort" onchange="renderTmTablero()"><option value="tmo">Ordenar por TMO</option><option value="acw">Por ACW</option><option value="att">Por ATT</option><option value="hold">Por HOLD</option><option value="llam">Por llamados</option><option value="nom">A → Z</option></select>
               <span style="font-size:11.5px;color:var(--muted);margin-left:auto" class="tmo-leg"><span><i style="background:var(--att)"></i>ATT habla</span><span><i style="background:var(--acw)"></i>ACW post-llamada</span><span><i style="background:var(--hold)"></i>HOLD espera</span><span>│ promedio CAT</span></span>
             </div>
@@ -905,7 +917,7 @@ body.lite-mode #btn-lite {
             <button class="btn primary" onclick="tmOpenPaste()">📋 Pegar desde la planilla</button>
           </div>
           <div class="ld-help"><div class="search" style="max-width:240px"><input id="tm-lq" placeholder="Buscar auxiliar…" oninput="renderTmCarga()"></div>
-            <select class="sala-select sup-filter-sel" id="tm-lsup" onchange="TM.sup=this.value;renderTmCarga()"><option value="">👥 Todos los equipos</option></select>
+            <select class="sala-select sup-filter-sel" id="tm-lsup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
             <select class="sala-select" id="tm-lf" onchange="renderTmCarga()"><option value="">Todos</option><option value="si">Solo los que toman TMO</option><option value="no">Solo en otra tarea</option><option value="falta">Les falta cargar</option></select>
             <span id="tm-lcount"></span></div>
           <div class="tleg" id="tm-tleg"></div>
@@ -921,6 +933,7 @@ body.lite-mode #btn-lite {
 
       <!-- LLAMADOS DE ATENCIÓN -->
       <section id="view-llamados" style="display:none">
+        <div class="team-banner-slot"></div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <div class="ll-tabs"><button data-tab="resumen" class="active" onclick="llTab('resumen')">📊 Resumen</button><button data-tab="planilla" onclick="llTab('planilla')">🗓️ Planilla mensual</button><button data-tab="ranking" onclick="llTab('ranking')">🏆 Ranking mensual</button></div>
           <div class="tb-spacer"></div>
@@ -934,7 +947,7 @@ body.lite-mode #btn-lite {
             <button class="btn icon" onclick="pmShift(1)">›</button>
             <button class="btn" onclick="pmToday()">Mes actual</button>
             <span id="pm-badge"></span>
-            <select class="sala-select sup-filter-sel" id="pm-sup" onchange="renderPM()"><option value="">👥 Todos los equipos</option></select>
+            <select class="sala-select sup-filter-sel" id="pm-sup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
             <div class="search" style="max-width:260px"><input id="pm-q" placeholder="Buscar colaborador…" oninput="renderPM()"></div>
             <label style="font-size:12px;font-weight:600;color:var(--muted);display:flex;gap:6px;align-items:center"><input type="checkbox" id="pm-solo" onchange="renderPM()"> Solo con llamados</label>
             <div class="tb-spacer"></div>
@@ -961,7 +974,7 @@ body.lite-mode #btn-lite {
         <div class="evo"><div class="evo-head"><div class="evo-title">Evolución mensual</div><div class="evo-hint">Tocá un mes para filtrar</div><div class="ll-count" id="ll-legend"></div></div><div class="evo-bars" id="ll-evo"></div></div>
         <div class="ll-toolbar">
           <div class="search"><input id="ll-q" placeholder="Buscar colaborador…" oninput="LL.q=this.value;renderLL()"></div>
-          <select class="sala-select sup-filter-sel" id="ll-sup" onchange="LL.sup=this.value;renderLL()"><option value="">👥 Todos los equipos</option></select>
+          <select class="sala-select sup-filter-sel" id="ll-sup" onchange="setSup(this.value)"><option value="">👥 Todos los equipos</option></select>
           <select class="sala-select" id="ll-mes" onchange="LL.mes=this.value;renderLL()"></select>
           <select class="sala-select" id="ll-ord" onchange="LL.sort=this.value;LL.dir=this.value==='nombre'?1:-1;renderLL()">
             <option value="total">Ordenar: más llamados</option><option value="nombre">Ordenar: A → Z</option><option value="ultimo">Ordenar: más reciente</option>
@@ -1180,7 +1193,7 @@ document.getElementById('g-p').addEventListener('keydown', e => { if (e.key === 
 
 async function afterGate(){
   await loadBase();
-  if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else updateBadge();
+  if (!S.user || !S.personas.some(p => p.nombre === S.user)) showWho(); else { updateBadge(); initSup(); }
   goView('inicio');
   subscribeRealtime();
   flushOutbox();
@@ -1197,7 +1210,7 @@ function showWho(){
   }).join('');
   document.getElementById('who').style.display = 'flex';
 }
-function setUser(n){ S.user = n; localStorage.setItem('cat_user', n); document.getElementById('who').style.display='none'; updateBadge(); render(); }
+function setUser(n){ S.user = n; localStorage.setItem('cat_user', n); document.getElementById('who').style.display='none'; updateBadge(); initSup(); render(); }
 function updateBadge(){ document.getElementById('ub-name').textContent = firstName(S.user) || '—'; }
 
 async function addPersona(){
@@ -1229,45 +1242,71 @@ const EQUIPOS_FALLBACK = {
   'Victoria Palombizio': ['Stefania Alberti','Gonzalo Yieff','Micaela Carpenzano','Victoria Mendoza','Gonzalo Armua','Fiorella Mazzolari','Bruno Regazzoni','Andrea Ortiz','Paula Carpensano','Andrea Monzón']
 };
 S.equipos = EQUIPOS_FALLBACK;
-function nameTokens(s){ return normTxt(s).replace(/[,.´']/g,' ').split(/\s+/).filter(Boolean); }
+function nameTokens(s){ return normTxt(s).replace(/[,.´'`’]/g,' ').split(/\s+/).filter(Boolean); }
+function levD(a, b){ let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++){ const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); p = c; } return p[b.length]; }
+// Compara "Nombre Apellido" (Entrena2) con "Apellido, Nombre" (Equipo CAT) tolerando tildes y errores de tipeo
+// (Ylieff/Yieff, Zappacosta/Zapacostta, D´Napoli/Dinapoli…). Iniciales como "P." tienen que coincidir exacto,
+// así "Juan P. Fernández" (3177) no se confunde con "Juan Pablo Fernández" (2053).
+const _sp = new Map();
 function samePerson(a, b){
-  const ta = nameTokens(a), tb = nameTokens(b);
-  if (!ta.length || !tb.length) return false;
-  if (ta.join(' ') === tb.join(' ')) return true;
-  const setB = new Set(tb);
-  return ta.every(t => setB.has(t));
-}
-function supOfColab(colab){
-  for (const [sup, members] of Object.entries(S.equipos || {})){
-    if ((members || []).some(m => samePerson(m, colab))) return sup;
+  const key = a + '|' + b; if (_sp.has(key)) return _sp.get(key);
+  const ta = nameTokens(a), tb = nameTokens(b); let ok = false;
+  if (ta.length && tb.length){
+    const set = new Set(tb);
+    if (ta.join(' ') === tb.join(' ') || ta.every(t => set.has(t))) ok = true;
+    else {
+      const pool = [...tb]; for (let i = 0; i + 1 < tb.length; i++) pool.push(tb[i] + tb[i+1]);
+      const tok = t => pool.includes(t) || (t.length >= 4 && pool.some(x => x.length >= 4 && x[0] === t[0] && levD(t, x) <= (t.length >= 7 ? 2 : 1)));
+      ok = ta.filter(t => t.length >= 3).length >= 2 && ta.every(t => t.length >= 3 ? tok(t) : set.has(t));
+    }
   }
-  return '';
+  _sp.set(key, ok); return ok;
 }
+function supsOfColab(colab){ return Object.entries(S.equipos || {}).filter(([, m]) => (m || []).some(x => samePerson(x, colab))).map(([s]) => s); }
+function supOfColab(colab){ return supsOfColab(colab).join(' · '); }
 function inSupFilter(colab, sup){
   if (!sup) return true;
   const members = (S.equipos || {})[sup] || [];
   return members.some(m => samePerson(m, colab));
 }
+// Un único filtro de equipo para todo el sitio (y cada supervisor arranca viendo el suyo)
+S.sup = '';
+function setSup(v, silent){
+  S.sup = v || '';
+  try { localStorage.setItem('cat_sup_' + (S.user || '_'), S.sup || '*'); } catch {}
+  syncSupUI();
+  if (!silent){ render(); if (S.view === 'llamados' && LL.tab !== 'resumen') renderLL(); }
+}
+function syncSupUI(){
+  document.querySelectorAll('.sup-filter-sel').forEach(sel => { sel.value = S.sup; sel.classList.toggle('on', !!S.sup); });
+  const n = S.sup ? ((S.equipos || {})[S.sup] || []).length : 0;
+  document.querySelectorAll('.team-banner-slot').forEach(el => el.innerHTML = S.sup ? `<div class="team-banner">👥 Viendo el equipo de ${esc(S.sup)} · ${n} integrantes (de Entrena2)<button onclick="setSup('')">Ver todo el CAT ✕</button></div>` : '');
+}
+function initSup(){
+  let saved = null; try { saved = localStorage.getItem('cat_sup_' + (S.user || '_')); } catch {}
+  const v = saved === '*' ? '' : saved && (S.equipos || {})[saved] ? saved : (S.equipos || {})[S.user] ? S.user : '';
+  setSup(v, true);
+}
 function populateSupSelects(){
   const sups = Object.keys(S.equipos || {}).sort((a,b) => a.localeCompare(b));
-  const opts = '<option value="">👥 Todos los equipos</option>' + sups.map(s => `<option value="${esc(s)}">👤 ${esc(s)}</option>`).join('');
-  document.querySelectorAll('.sup-filter-sel').forEach(sel => {
-    const cur = sel.value;
-    sel.innerHTML = opts;
-    if (sups.includes(cur)) sel.value = cur;
-  });
+  const opts = '<option value="">👥 Todos los equipos</option>' + sups.map(s => `<option value="${esc(s)}">👤 Equipo ${esc(s)}</option>`).join('');
+  document.querySelectorAll('.sup-filter-sel').forEach(sel => { sel.innerHTML = opts; });
+  if (S.sup && !sups.includes(S.sup)) S.sup = '';
+  syncSupUI();
+}
+// Trae los equipos de Entrena2 (Organización Supervisores) — se refresca solo si allá los cambian
+async function loadEquipos(){
+  let eq; try { eq = await sb.from('js_dist_anual').select('key,data').in('key', ['equipos_' + LL_YEAR, 'equipos_2026']); } catch { return false; }
+  if (eq.error || !eq.data || !eq.data.length) return false;
+  const row = eq.data.find(r => r.key === 'equipos_' + LL_YEAR) || eq.data[0];
+  try { const parsed = JSON.parse(row.data); if (parsed && typeof parsed === 'object' && Object.keys(parsed).length){
+    const changed = JSON.stringify(parsed) !== JSON.stringify(S.equipos); S.equipos = parsed; if (changed){ _sp.clear(); populateSupSelects(); } return changed; } } catch {}
+  return false;
 }
 async function loadBase(){
-  const [p, eq] = await Promise.all([
-    sb.from('sala_personas').select('*').order('nombre'),
-    sb.from('js_dist_anual').select('key,data').in('key', ['equipos_' + LL_YEAR, 'equipos_2026'])
-  ]);
+  const [p] = await Promise.all([sb.from('sala_personas').select('*').order('nombre'), loadEquipos()]);
   if (p.error){ toast('Error de conexión con la base. Reintentá.', 'err'); return; }
   S.personas = p.data;
-  if (!eq.error && eq.data && eq.data.length){
-    const row = eq.data.find(r => r.key === 'equipos_' + LL_YEAR) || eq.data[0];
-    try { const parsed = JSON.parse(row.data); if (parsed && typeof parsed === 'object') S.equipos = parsed; } catch {}
-  }
   populateSupSelects();
 }
 
@@ -1282,6 +1321,7 @@ function subscribeRealtime(){
       if (document.hidden){ tmCommitFocused(); return; }
       if (isLiteMode()) return;
       if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true);
+      loadEquipos().then(ch => { if (ch) render(); });
     });
   }
   if (isLiteMode()){
@@ -1289,6 +1329,7 @@ function subscribeRealtime(){
     pollTimer = setInterval(() => {
       if (document.hidden) return;
       if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true);
+      loadEquipos().then(ch => { if (ch) render(); });
     }, 180000); // cada 3 min en Home Office
     return;
   }
@@ -1300,6 +1341,7 @@ function subscribeRealtime(){
   pollTimer = setInterval(() => {
     if (document.hidden) return;
     if (LL.data) loadLL(true); if (NV.data) loadNV(true); if (TM.data) loadTM(true);
+    loadEquipos().then(ch => { if (ch) render(); });
   }, 60000);
 }
 function setLive(on, customTxt){
@@ -1361,7 +1403,7 @@ async function loadLL(force){
   document.getElementById('ll-legend').innerHTML = LL_CATS.map(c => `<span style="display:inline-flex;align-items:center;gap:4px;margin-left:10px"><i style="width:9px;height:9px;border-radius:3px;background:${c.c};display:inline-block"></i>${c.short}</span>`).join('');
   renderLL();
 }
-function llReset(){ LL.q=''; LL.mes=''; LL.cat=''; LL.sup=''; LL.sort='total'; LL.dir=-1; document.getElementById('ll-q').value=''; document.getElementById('ll-sup').value=''; document.getElementById('ll-ord').value='total'; renderLL(); }
+function llReset(){ LL.q=''; LL.mes=''; LL.cat=''; LL.sort='total'; LL.dir=-1; document.getElementById('ll-q').value=''; document.getElementById('ll-ord').value='total'; renderLL(); }
 function llSetCat(k){ LL.cat = LL.cat === k ? '' : k; renderLL(); }
 function llSetMes(m){ LL.mes = LL.mes === m ? '' : m; renderLL(); }
 function llSort(k){ if (LL.sort === k) LL.dir *= -1; else { LL.sort = k; LL.dir = k === 'nombre' ? 1 : -1; } renderLL(); }
@@ -1520,7 +1562,7 @@ function renderPM(){
   let names = LL.colabs.filter(c => c.activo || totBy[c.nombre]).map(c => c.nombre);
   recs.forEach(r => { if (!names.includes(r.colaborador)) names.push(r.colaborador); });
   names.sort((a, b) => a.localeCompare(b));
-  const pmSup = document.getElementById('pm-sup')?.value || '';
+  const pmSup = S.sup;
   if (pmSup) names = names.filter(n => inSupFilter(n, pmSup));
   if (q) names = names.filter(n => normTxt(n).includes(q));
   if (solo) names = names.filter(n => totBy[n]);
@@ -1637,7 +1679,7 @@ async function pmAddColab(){
 const LL_ALERTA = 3;
 function llTotalMes(n, ym){ return (LL.data || []).filter(r => r.colaborador === n && r.mes === ym).reduce((a, r) => a + r.cantidad, 0); }
 function llAlertas(ym){
-  const m = {}; (LL.data || []).filter(r => r.mes === ym).forEach(r => m[r.colaborador] = (m[r.colaborador] || 0) + r.cantidad);
+  const m = {}; (LL.data || []).filter(r => r.mes === ym && inSupFilter(r.colaborador, S.sup)).forEach(r => m[r.colaborador] = (m[r.colaborador] || 0) + r.cantidad);
   return Object.entries(m).filter(([, v]) => v >= LL_ALERTA).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 function llCheckAlert(n, ym, antes){
@@ -1662,7 +1704,7 @@ function renderAlertPanel(){
 // ═══════════════════════════════════════════════════════════════
 function llMonthStats(ym){
   const m = new Map();
-  LL.data.filter(r => r.mes === ym).forEach(r => {
+  LL.data.filter(r => r.mes === ym && inSupFilter(r.colaborador, S.sup)).forEach(r => {
     let o = m.get(r.colaborador); if (!o){ o = { n: r.colaborador, t: 0, cats: {}, ev: [] }; m.set(r.colaborador, o); }
     o.t += r.cantidad; o.cats[r.categoria] = (o.cats[r.categoria] || 0) + r.cantidad; o.ev.push(r);
   });
@@ -1689,7 +1731,7 @@ function renderRK(){
       <b>${esc(n)}</b><div class="rk-months">${ms.slice().sort().map(m => `<i>${mesLbl(m, true)}</i>`).join('')}</div><span class="rr-n">${ms.length} ${ms.length===1?'mes':'meses'}</span></div>`).join('')
     : '<div class="ap-ok">✓ Nadie llegó a 3 en el período elegido.</div>';
   // categoría que más se repite
-  const per = llY().filter(r => r.mes >= d.value && r.mes <= hs.value);
+  const per = llY().filter(r => r.mes >= d.value && r.mes <= hs.value && inSupFilter(r.colaborador, S.sup));
   const tt = per.reduce((a, r) => a + r.cantidad, 0) || 1;
   document.getElementById('rk-cat').innerHTML = LL_CATS.map(c => ({ c, n: per.filter(r => r.categoria === c.k).reduce((a, r) => a + r.cantidad, 0) })).sort((a, b) => b.n - a.n).map(({ c, n }) => `
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px"><span style="width:150px;font-weight:700">${c.k}</span>
@@ -1757,7 +1799,7 @@ async function llExport(year){
   const style = ws => { const r = ws.getRow(1); r.font = { bold:true, color:{ argb:'FFFFFFFF' } }; r.fill = HEAD; r.alignment = { vertical:'middle', horizontal:'center', wrapText:true }; r.height = 30; ws.views = [{ state:'frozen', ySplit:1, xSplit:ws.__xs || 0 }]; ws.autoFilter = { from:{ row:1, column:1 }, to:{ row:1, column:ws.columnCount } }; };
   const catFill = k => ({ type:'pattern', pattern:'solid', fgColor:{ argb:'FF' + LL_CATS.find(c => c.k === k).c.slice(1).toUpperCase() } });
   const ALERT = { type:'pattern', pattern:'solid', fgColor:{ argb:'FFFDEAEA' } };
-  const filtro = llY(Y).filter(r => !F || ((!LL.mes || r.mes === LL.mes) && (!LL.cat || r.categoria === LL.cat) && (!LL.q || normTxt(r.colaborador).includes(normTxt(LL.q)))));
+  const filtro = llY(Y).filter(r => inSupFilter(r.colaborador, S.sup)).filter(r => !F || ((!LL.mes || r.mes === LL.mes) && (!LL.cat || r.categoria === LL.cat) && (!LL.q || normTxt(r.colaborador).includes(normTxt(LL.q)))));
 
   // 1. Ranking (con los filtros de pantalla)
   const ws1 = wb.addWorksheet('Ranking');
@@ -1786,8 +1828,8 @@ async function llExport(year){
   const ws3 = wb.addWorksheet('Planilla ' + mesLbl(ym, true));
   ws3.__xs = 1;
   ws3.columns = [{ header:'Colaborador', width:30 }, ...days.map(d => ({ header: DOW_SHORT[dow(d)] + ' ' + +d.slice(8), width:7 })), ...LL_CATS.map(c => ({ header:c.short, width:12 })), { header:'Total', width:8 }];
-  const recs = LL.data.filter(r => r.mes === ym);
-  const names = [...new Set([...LL.colabs.filter(c => c.activo).map(c => c.nombre), ...recs.map(r => r.colaborador)])].sort((a, b) => a.localeCompare(b));
+  const recs = LL.data.filter(r => r.mes === ym && inSupFilter(r.colaborador, S.sup));
+  const names = [...new Set([...LL.colabs.filter(c => c.activo).map(c => c.nombre), ...recs.map(r => r.colaborador)])].filter(n => inSupFilter(n, S.sup)).sort((a, b) => a.localeCompare(b));
   const initials = { 'Reclamo mal generado':'R', 'Pedido devuelto':'P', 'Error de información':'E', 'Alertas actitudinales':'A' };
   names.forEach(n => {
     const rs = recs.filter(r => r.colaborador === n), tot = rs.reduce((a, r) => a + r.cantidad, 0);
@@ -1814,7 +1856,7 @@ async function llExport(year){
   const buf = await wb.xlsx.writeBuffer();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = `Llamados_de_atencion_${F ? (LL.mes || Y) : Y}_${todayStr()}.xlsx`;
+  a.download = `Llamados_de_atencion_${S.sup ? 'equipo_' + S.sup.replace(/\s+/g,'_') + '_' : ''}${F ? (LL.mes || Y) : Y}_${todayStr()}.xlsx`;
   document.body.appendChild(a); a.click(); a.remove();
   toast('Excel descargado ✓', 'ok');
 }
@@ -2092,8 +2134,8 @@ async function nvExport(){
   const days = (() => { const o = []; let d = ym + '-01'; while (d.slice(0,7) === ym){ o.push(d); d = addDays(d, 1); } return o; })();
   const ws1 = wb.addWorksheet('Planilla ' + mesLbl(ym, true));
   ws1.columns = [{ header:'Colaborador', width:30 }, ...days.map(d => ({ header: DOW_SHORT[dow(d)] + ' ' + +d.slice(8), width: dow(d) === 0 ? 4 : 12 }))];
-  const recs = NV.data.filter(r => r.mes === ym);
-  const names = [...new Set([...(LL.colabs || []).filter(c => c.activo).map(c => c.nombre), ...recs.map(r => r.colaborador)])].sort((a, b) => a.localeCompare(b));
+  const recs = NV.data.filter(r => r.mes === ym && inSupFilter(r.colaborador, S.sup));
+  const names = [...new Set([...(LL.colabs || []).filter(c => c.activo).map(c => c.nombre), ...recs.map(r => r.colaborador)])].filter(n => inSupFilter(n, S.sup)).sort((a, b) => a.localeCompare(b));
   names.forEach(n => {
     const row = ws1.addRow([n, ...days.map(d => { const x = recs.filter(r => r.colaborador === n && r.fecha === d); return x.length ? x.map(r => r.tipo === 'Cambio de horario' ? (r.horario + (r.flex ? ' + flex' : '') + (r.home ? ' home' : '')) : r.tipo === 'Cambio con compañero' ? (r.detalle || 'Cambia con ' + r.companero) : (r.detalle || r.tipo)).join(' / ') : null; })]);
     days.forEach((d, i) => { const x = recs.filter(r => r.colaborador === n && r.fecha === d), c = row.getCell(i + 2); c.alignment = { horizontal:'center', wrapText:true };
@@ -2104,7 +2146,7 @@ async function nvExport(){
   // Detalle del año
   const ws2 = wb.addWorksheet('Detalle ' + LL_YEAR);
   ws2.columns = [{ header:'Fecha', width:12 }, { header:'Día', width:10 }, { header:'Colaborador', width:30 }, { header:'Tipo', width:22 }, { header:'Horario', width:12 }, { header:'Flex', width:7 }, { header:'Home', width:7 }, { header:'Compañero', width:22 }, { header:'Detalle / observación', width:36 }, { header:'Cargado por', width:20 }];
-  NV.data.filter(r => r.mes.startsWith(LL_YEAR)).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.colaborador.localeCompare(b.colaborador)).forEach(r => {
+  NV.data.filter(r => r.mes.startsWith(LL_YEAR) && inSupFilter(r.colaborador, S.sup)).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.colaborador.localeCompare(b.colaborador)).forEach(r => {
     const row = ws2.addRow([new Date(r.fecha + 'T12:00:00'), DOW[dow(r.fecha)], r.colaborador, r.tipo, r.horario || '', r.flex ? 'Sí' : '', r.home ? 'Sí' : '', r.companero || '', r.detalle || '', r.cargado_por || 'Planilla original']);
     row.getCell(1).numFmt = 'dd/mm/yyyy'; row.getCell(4).fill = fillT(r.tipo); row.getCell(4).font = { color:{ argb:'FFFFFFFF' }, bold:true };
   });
@@ -2113,12 +2155,12 @@ async function nvExport(){
   const ws3 = wb.addWorksheet('Resumen ' + LL_YEAR);
   const tks = NV_TIPOS.map(t => t.k).filter(k => NV.data.some(r => r.tipo === k));
   ws3.columns = [{ header:'Colaborador', width:30 }, ...tks.map(k => ({ header:k, width:13 })), { header:'Total', width:9 }];
-  const m = new Map(); NV.data.filter(r => r.mes.startsWith(LL_YEAR)).forEach(r => { let o = m.get(r.colaborador); if (!o){ o = {}; m.set(r.colaborador, o); } o[r.tipo] = (o[r.tipo] || 0) + 1; });
+  const m = new Map(); NV.data.filter(r => r.mes.startsWith(LL_YEAR) && inSupFilter(r.colaborador, S.sup)).forEach(r => { let o = m.get(r.colaborador); if (!o){ o = {}; m.set(r.colaborador, o); } o[r.tipo] = (o[r.tipo] || 0) + 1; });
   [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).forEach(([n, o]) => ws3.addRow([n, ...tks.map(k => o[k] || null), Object.values(o).reduce((a, b) => a + b, 0)]));
   style(ws3, 1);
   const buf = await wb.xlsx.writeBuffer();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = `Horarios_y_ausencias_${ym}_${todayStr()}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
+  a.download = `Horarios_y_ausencias_${S.sup ? 'equipo_' + S.sup.replace(/\s+/g,'_') + '_' : ''}${ym}_${todayStr()}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
   toast('Excel descargado ✓', 'ok');
 }
 
@@ -2145,6 +2187,7 @@ const TM_TIERS = [ // rangos de ACW, como las hojas de la planilla
   { k:'verde', l:'ACW menos de 2:45', min:0,  max:164, c:'#00a578', bg:'rgba(0,205,148,.13)' },
 ];
 const TM = { data: null, mes: null, tab: 'tablero', tier: '', sup: '', loading: false, rowsById: {} };
+[LL, NV, TM].forEach(o => Object.defineProperty(o, 'sup', { get: () => S.sup, set: v => { S.sup = v || ''; }, configurable: true }));
 const fmtSeg = s => s == null || isNaN(s) ? '' : `(${Math.round(s)} s)`;
 const fmtS = s => { if (s == null || isNaN(s)) return '–'; s = Math.round(s); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
 function parseT(v){ // "3:43", "03:43", "03:43:00" (formato planilla), "3.43", "223" (seg)
@@ -2206,6 +2249,14 @@ function renderTM(){
   document.getElementById('tm-month').textContent = mesLbl(TM.mes);
   if (TM.tab === 'tablero') renderTmTablero(); else if (TM.tab === 'carga') renderTmCarga(); else renderTmEvo();
 }
+function tmTeamStats(mes){
+  if (!S.sup) return null;
+  const con = TM.data.filter(r => r.mes === mes && tmoOf(r) != null && inSupFilter(r.colaborador, S.sup));
+  if (!con.length) return null;
+  const avg = k => con.reduce((a, r) => a + r[k], 0) / con.length;
+  const att = avg('att_s'), acw = avg('acw_s'), hold = avg('hold_s');
+  return { n: con.length, att, acw, hold, tmo: att + acw + hold, llam: con.reduce((a, r) => a + (r.llamados || 0), 0) };
+}
 function tmStats(mes){
   const rs = TM.data.filter(r => r.mes === mes), con = rs.filter(r => tmoOf(r) != null);
   const avg = k => con.length ? con.reduce((a, r) => a + r[k], 0) / con.length : null;
@@ -2229,6 +2280,7 @@ function renderTmTablero(){
     <div class="tb-v">${fmtS(st.tmo)}<small>${fmtSeg(st.tmo)} · min por llamada</small></div>
     <div class="tb-d">${d != null ? `<span class="tmo-delta">${d > 0 ? '▲ +' : d < 0 ? '▼ −' : '= '}${fmtS(Math.abs(d))} vs ${mesLbl(pv.rs[0].mes, true)}</span> ` : ''} Ponderado por llamados: <b>${fmtS(st.wtmo)}</b> ${fmtSeg(st.wtmo)}</div>
     <div class="tmo-comp"><div style="width:${pc('att')}%;background:var(--att)"></div><div style="width:${pc('acw')}%;background:var(--acw)"></div><div style="width:${pc('hold')}%;background:var(--hold)"></div></div>
+    ${(() => { const te = tmTeamStats(TM.mes); if (!te) return ''; const df = te.tmo - st.tmo; return `<div style="margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.14);font-size:12.5px">👥 Equipo de <b>${esc(S.sup)}</b>: TMO <b>${fmtS(te.tmo)}</b> ${fmtSeg(te.tmo)} · ACW <b>${fmtS(te.acw)}</b> · ${te.n} auxiliares · <b>${df > 0 ? '▲ +' : df < 0 ? '▼ −' : '= '}${fmtS(Math.abs(df))}</b> vs CAT</div>`; })()}
     <div class="tmo-leg"><span><i style="background:var(--att)"></i>ATT <b>${fmtS(st.att)}</b> ${fmtSeg(st.att)} · ${pc('att')}%</span><span><i style="background:var(--acw)"></i>ACW <b>${fmtS(st.acw)}</b> ${fmtSeg(st.acw)} · ${pc('acw')}%</span><span><i style="background:var(--hold)"></i>HOLD <b>${fmtS(st.hold)}</b> ${fmtSeg(st.hold)} · ${pc('hold')}%</span></div>`;
   const dl = (a, b) => a != null && b != null ? (a > b ? `<span class="up">▲ ${fmtS(a-b)}</span>` : a < b ? `<span class="down">▼ ${fmtS(b-a)}</span>` : '=') : '';
   document.getElementById('tm-tiles').innerHTML = `
@@ -2236,8 +2288,9 @@ function renderTmTablero(){
     <div class="tmo-tile"><div class="tt-l">🎧 Toman TMO</div><div class="tt-v">${st.con.length}</div><div class="tt-s">${st.otras.length} en otra tarea (no cuentan)</div></div>
     <div class="tmo-tile"><div class="tt-l">🗣️ ATT · hablando</div><div class="tt-v" style="color:var(--att)">${fmtS(st.att)} <span style="font-size:13px;font-weight:600;color:var(--muted)">${fmtSeg(st.att)}</span></div><div class="tt-s">${dl(st.att, pv.att)}&nbsp;</div></div>
     <div class="tmo-tile"><div class="tt-l">📝 ACW · post-llamada</div><div class="tt-v" style="color:var(--acw)">${fmtS(st.acw)} <span style="font-size:13px;font-weight:600;color:var(--muted)">${fmtSeg(st.acw)}</span></div><div class="tt-s">${dl(st.acw, pv.acw)}&nbsp;</div></div>`;
-  document.getElementById('tm-tiers').innerHTML = TM_TIERS.map(t => { const n = st.con.filter(r => tierOf(r.acw_s).k === t.k).length;
-    return `<div class="tier ${TM.tier===t.k?'sel':''}" style="--tc:${t.c};--tbg:${t.bg}" onclick="TM.tier=TM.tier==='${t.k}'?'':'${t.k}';renderTmTablero()"><div class="ti-v">${n}</div><div class="ti-l">${t.l}</div><div class="ti-s">${Math.round(n/st.con.length*100)}% de los auxiliares</div></div>`; }).join('');
+  const conEq = st.con.filter(r => inSupFilter(r.colaborador, S.sup));
+  document.getElementById('tm-tiers').innerHTML = TM_TIERS.map(t => { const n = conEq.filter(r => tierOf(r.acw_s).k === t.k).length;
+    return `<div class="tier ${TM.tier===t.k?'sel':''}" style="--tc:${t.c};--tbg:${t.bg}" onclick="TM.tier=TM.tier==='${t.k}'?'':'${t.k}';renderTmTablero()"><div class="ti-v">${n}</div><div class="ti-l">${t.l}</div><div class="ti-s">${Math.round(n/Math.max(1, conEq.length)*100)}% de los auxiliares${S.sup ? ' del equipo' : ''}</div></div>`; }).join('');
   const q = normTxt(document.getElementById('tm-q').value.trim()), sort = document.getElementById('tm-sort').value;
   let list = st.con.filter(r => (!TM.tier || tierOf(r.acw_s).k === TM.tier) && (!q || normTxt(r.colaborador).includes(q)) && inSupFilter(r.colaborador, TM.sup));
   const key = { tmo: r => -tmoOf(r), acw: r => -r.acw_s, att: r => -r.att_s, hold: r => -r.hold_s, llam: r => -(r.llamados || 0) }[sort];
@@ -2253,7 +2306,7 @@ function renderTmTablero(){
       <span class="tr-tmo" style="color:${T > st.tmo * 1.1 ? '#c0392b' : T < st.tmo * 0.9 ? 'var(--avanza-md)' : 'var(--text)'}">${fmtS(T)} <span style="font-weight:600;font-size:10.5px;color:var(--muted)">${fmtSeg(T)}</span></span>
       <span class="tr-n">${r.llamados != null ? r.llamados + ' 📞' : ''}</span></div>`; }).join('') : '<div class="ll-empty">Nadie en este filtro.</div>')
     + (list.length < full ? `<div class="rk-more" style="text-align:center;cursor:pointer" onclick="TM.verTodos=1;renderTmTablero()">Ver los ${full} auxiliares ↓</div>` : TM.verTodos && full > 20 && !q && !TM.tier ? `<div class="rk-more" style="text-align:center;cursor:pointer" onclick="TM.verTodos=0;renderTmTablero()">Mostrar solo los primeros 20 ↑</div>` : '');
-  const grp = {}; st.otras.forEach(r => { const k = r.toma_tmo ? 'Les falta cargar el TMO' : r.tarea === 'Atención telefónica' ? 'Sin TMO este mes' : r.tarea; (grp[k] = grp[k] || []).push(r.colaborador); });
+  const grp = {}; st.otras.filter(r => inSupFilter(r.colaborador, S.sup)).forEach(r => { const k = r.toma_tmo ? 'Les falta cargar el TMO' : r.tarea === 'Atención telefónica' ? 'Sin TMO este mes' : r.tarea; (grp[k] = grp[k] || []).push(r.colaborador); });
   document.getElementById('tm-otras').innerHTML = Object.keys(grp).length ? `<div class="home-h2" style="width:100%;margin:0">🔀 No toman TMO este mes <span>no entran en los promedios</span></div>` + Object.entries(grp).sort((a, b) => b[1].length - a[1].length).map(([k, ns]) =>
     `<div class="otra-card" style="border-left:5px solid ${TM_TC[k] ? TM_TC[k].c : 'var(--border)'}"><h5>${k === 'Les falta cargar el TMO' ? '⚠️' : (TM_TC[k] ? TM_TC[k].i : '🔀')} ${esc(k)} · ${ns.length}</h5><div class="oc-n">${ns.sort().map(esc).join(' · ')}</div></div>`).join('') : '';
 }
@@ -2289,10 +2342,10 @@ function renderTmCarga(){
   if (f === 'si') rows = rows.filter(r => r.toma_tmo); if (f === 'no') rows = rows.filter(r => !r.toma_tmo);
   if (f === 'falta') rows = rows.filter(r => r.toma_tmo && tmoOf(r) == null);
   if (TM.ftarea) rows = rows.filter(r => r.tarea === TM.ftarea);
-  const cnt = {}; tmRoster().forEach(r => cnt[r.tarea] = (cnt[r.tarea] || 0) + 1);
+  const cnt = {}; tmRoster().filter(r => inSupFilter(r.colaborador, S.sup)).forEach(r => cnt[r.tarea] = (cnt[r.tarea] || 0) + 1);
   document.getElementById('tm-tleg').innerHTML = TM_TAREAS.filter(t => cnt[t]).map(t => { const c = tmTC(t);
     return `<span class="${TM.ftarea===t?'sel':''}" style="--tc:${c.c};--tbg:${c.bg}" onclick="TM.ftarea=TM.ftarea==='${t}'?'':'${t}';renderTmCarga()" title="Filtrar por ${t}">${c.i} ${t} · ${cnt[t]}</span>`; }).join('') + (TM.ftarea ? '<span style="--tc:var(--muted);--tbg:var(--bg)" onclick="TM.ftarea=\'\';renderTmCarga()">✕ Ver todas</span>' : '');
-  const all = tmRoster(), falta = all.filter(r => r.toma_tmo && tmoOf(r) == null).length;
+  const all = tmRoster().filter(r => inSupFilter(r.colaborador, S.sup)), falta = all.filter(r => r.toma_tmo && tmoOf(r) == null).length;
   document.getElementById('tm-lcount').innerHTML = `<b>${all.filter(r => tmoOf(r) != null).length}</b> con TMO · <b>${all.filter(r => !r.toma_tmo).length}</b> en otra tarea${falta ? ` · <span style="color:#c0392b;font-weight:700">${falta} sin cargar</span>` : ' · ✅ completo'}`;
   const comp = (LL.colabs || []);
   document.getElementById('tm-ld').innerHTML = `<thead><tr><th style="width:22px"></th><th>Auxiliar</th><th>Tarea del mes</th><th title="Si está apagado, no entra en el TMO">Toma TMO</th><th style="text-align:center">ATT</th><th style="text-align:center">ACW</th><th style="text-align:center">HOLD</th><th style="text-align:center">TMO</th><th style="text-align:center">Llamados</th><th>Observación</th></tr></thead><tbody>` +
@@ -2325,7 +2378,7 @@ function tmRowHtml(r, comp){
   const acwBadge = tmAcwGoalHtml(r);
   return `<tr class="${on ? '' : 'off'}" data-n="${esc(r.colaborador)}" style="--tc:${tc.c};--tbg:${tc.bg}">
     <td class="st" id="st-${tmId(r.colaborador)}">${pend ? '⏳' : r._nuevo ? '' : '✓'}</td>
-    <td><div class="ld-name">${esc(r.colaborador)}${supTag ? `<span class="sup-pill-tag">${esc(firstName(supTag))}</span>` : ''}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div>${nvTag}</td>
+    <td><div class="ld-name">${esc(r.colaborador)}${supsOfColab(r.colaborador).map(x => `<span class="sup-pill-tag" title="Equipo de ${esc(x)} (Entrena2)">${esc(x.split(' ')[0])}</span>`).join('') || (supTag === '' ? '<span class="sup-pill-tag" style="background:var(--save-lt);color:#b9770e" title="No figura en ningún equipo de Entrena2">sin equipo</span>' : '')}</div><div class="ld-leg">${c?.legajo ? 'Leg. ' + c.legajo : ''}</div>${nvTag}</td>
     <td><select class="tsel" data-f="tarea" onchange="tmEdit('${k}',this)">${TM_TAREAS.map(t => `<option ${t === r.tarea ? 'selected' : ''} value="${t}">${tmTC(t).i} ${t}</option>`).join('')}${TM_TAREAS.includes(r.tarea) ? '' : `<option selected>${esc(r.tarea)}</option>`}</select></td>
     <td><button class="tog ${on ? 'on' : ''}" data-f="toma_tmo" onclick="tmEdit('${k}',this)" title="${on ? 'Toma TMO' : 'No toma TMO'}"></button></td>
     <td>${inp('att_s','t', r.att_s != null ? fmtS(r.att_s) : '')}</td><td>${inp('acw_s','t', r.acw_s != null ? fmtS(r.acw_s) : '')}${acwBadge}</td><td>${inp('hold_s','t', r.hold_s != null ? fmtS(r.hold_s) : '')}</td>
@@ -2483,7 +2536,7 @@ function renderTmEvo(){
   document.getElementById('tm-evo-bars').innerHTML = sts.length ? sts.map(s => `<div class="evo-col ${s.m===TM.mes?'sel':''}" onclick="TM.mes='${s.m}';tmTab('tablero')" title="${mesLbl(s.m)}: TMO ${fmtS(s.tmo)}">
     <div class="evo-n">${fmtS(s.tmo)}</div><div class="evo-stack" style="height:${s.tmo/mx*100}px;max-width:46px"><div style="height:${s.att/s.tmo*100}%;background:var(--att)"></div><div style="height:${s.acw/s.tmo*100}%;background:var(--acw)"></div><div style="height:${s.hold/s.tmo*100}%;background:var(--hold)"></div></div><div class="evo-m">${mesLbl(s.m, true)}</div></div>`).join('')
     : '<div class="nv-empty" style="width:100%">Todavía no hay meses cargados.</div>';
-  const ms = sts.map(s => s.m).slice(-12), names = [...new Set(TM.data.filter(r => ms.includes(r.mes) && tmoOf(r) != null).map(r => r.colaborador))].sort((a, b) => a.localeCompare(b));
+  const ms = sts.map(s => s.m).slice(-12), names = [...new Set(TM.data.filter(r => ms.includes(r.mes) && tmoOf(r) != null && inSupFilter(r.colaborador, S.sup)).map(r => r.colaborador))].sort((a, b) => a.localeCompare(b));
   const avg = Object.fromEntries(sts.map(s => [s.m, s.tmo]));
   const col = (v, a) => { const d = (v - a) / a; const x = Math.max(-1, Math.min(1, d / 0.25)); return x > 0 ? `rgba(231,76,60,${0.12 + x*0.55})` : `rgba(0,205,148,${0.12 + -x*0.5})`; };
   document.getElementById('tm-heat').innerHTML = `<tr><th></th>${ms.map(m => `<th>${mesLbl(m, true)}</th>`).join('')}</tr><tr><td class="nm" style="color:var(--muted)">Promedio CAT</td>${ms.map(m => `<td style="background:var(--bg);font-weight:800">${fmtS(avg[m])}</td>`).join('')}</tr>` +
@@ -2500,7 +2553,7 @@ async function tmExport(){
   const tf = s => s == null ? null : s / 86400; // tiempo Excel
   const ws = wb.addWorksheet(mesLbl(TM.mes));
   ws.columns = [{ header:'Leg.', width:8 }, { header:'Auxiliar', width:30 }, { header:'Tarea', width:24 }, { header:'Toma TMO', width:10 }, { header:'ATT', width:9 }, { header:'ACW', width:9 }, { header:'HOLD', width:9 }, { header:'TMO', width:9 }, { header:'Cant. llamados', width:12 }, { header:'Rango ACW', width:18 }, { header:'Observaciones', width:28 }];
-  const rows = tmRoster().filter(r => !r._nuevo).sort((a, b) => (tmoOf(b) ?? -1) - (tmoOf(a) ?? -1) || a.colaborador.localeCompare(b.colaborador));
+  const rows = tmRoster().filter(r => !r._nuevo && inSupFilter(r.colaborador, S.sup)).sort((a, b) => (tmoOf(b) ?? -1) - (tmoOf(a) ?? -1) || a.colaborador.localeCompare(b.colaborador));
   rows.forEach(r => { const c = (LL.colabs || []).find(x => x.nombre === r.colaborador), T = tmoOf(r), t = T != null ? tierOf(r.acw_s) : null;
     const row = ws.addRow([c?.legajo || r.legajo || '', r.colaborador, r.tarea, r.toma_tmo ? 'Sí' : 'No', T != null ? tf(r.att_s) : null, T != null ? tf(r.acw_s) : null, T != null ? tf(r.hold_s) : null, tf(T), r.llamados, t ? t.l.replace('ACW ', '') : 'No toma TMO', r.observacion || '']);
     [5,6,7,8].forEach(i => row.getCell(i).numFmt = '[m]:ss');
@@ -2509,6 +2562,7 @@ async function tmExport(){
   });
   const tot = ws.addRow(['', 'PROMEDIO CAT', '', st.con.length + ' toman TMO', tf(st.att), tf(st.acw), tf(st.hold), tf(st.tmo), st.llam, 'Ponderado: ' + fmtS(st.wtmo), '']);
   tot.font = { bold:true }; [5,6,7,8].forEach(i => tot.getCell(i).numFmt = '[m]:ss');
+  if (S.sup){ const te = tmTeamStats(TM.mes); if (te){ const tr = ws.addRow(['', 'PROMEDIO EQUIPO ' + S.sup.toUpperCase(), '', te.n + ' toman TMO', tf(te.att), tf(te.acw), tf(te.hold), tf(te.tmo), te.llam, '', '']); tr.font = { bold:true, color:{ argb:'FF586CE5' } }; [5,6,7,8].forEach(i => tr.getCell(i).numFmt = '[m]:ss'); } }
   style(ws, 2);
   const ev = wb.addWorksheet('Evolución');
   ev.columns = [{ header:'Mes', width:16 }, { header:'ATT', width:9 }, { header:'ACW', width:9 }, { header:'HOLD', width:9 }, { header:'TMO', width:9 }, { header:'TMO ponderado', width:13 }, { header:'Llamados', width:11 }, { header:'Toman TMO', width:11 }];
@@ -2516,7 +2570,7 @@ async function tmExport(){
   style(ev);
   const buf = await wb.xlsx.writeBuffer();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
-  a.download = `TMO_${TM.mes}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
+  a.download = `TMO_${S.sup ? 'equipo_' + S.sup.replace(/\s+/g,'_') + '_' : ''}${TM.mes}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
   toast('Excel descargado ✓', 'ok');
 }
 
@@ -2562,16 +2616,17 @@ function renderHome(){
   document.getElementById('hh-hello').textContent = `${saludo}${S.user ? ', ' + S.user.split(' ')[0] : ''}! 👋`;
   const ym = t.slice(0,7); const prevYm = (() => { const [y,m] = ym.split('-').map(Number); return new Date(Date.UTC(y, m-2, 1)).toISOString().slice(0,7); })();
   const ok = !!LL.data;
-  const llM = ok ? LL.data.filter(r => r.mes === ym).reduce((a,r)=>a+r.cantidad,0) : 0;
-  const llP = ok ? LL.data.filter(r => r.mes === prevYm).reduce((a,r)=>a+r.cantidad,0) : 0;
-  const llHoy = ok ? LL.data.filter(r => r.fecha === t) : [];
+  const LD = ok ? LL.data.filter(r => inSupFilter(r.colaborador, S.sup)) : [];
+  const llM = ok ? LD.filter(r => r.mes === ym).reduce((a,r)=>a+r.cantidad,0) : 0;
+  const llP = ok ? LD.filter(r => r.mes === prevYm).reduce((a,r)=>a+r.cantidad,0) : 0;
+  const llHoy = ok ? LD.filter(r => r.fecha === t) : [];
   const al = ok ? llAlertas(ym) : [];
   const st = ok ? llMonthStats(ym) : [];
-  const cats = LL_CATS.map(c => ({ c, n: ok ? LL.data.filter(r => r.mes === ym && r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0) : 0 })).sort((a,b) => b.n - a.n);
+  const cats = LL_CATS.map(c => ({ c, n: ok ? LD.filter(r => r.mes === ym && r.categoria === c.k).reduce((a,r)=>a+r.cantidad,0) : 0 })).sort((a,b) => b.n - a.n);
   const nn = n => esc(n).replace(/'/g, "\\'");
   document.getElementById('home-live').innerHTML = !ok ? '<div class="live-card"><div class="lc-lbl">Cargando…</div></div>' : `
     <div class="live-card" onclick="goView('llamados')"><div class="lc-ico" style="background:rgba(232,97,140,.12)">⚠️</div>
-      <div class="lc-lbl">Llamados · ${MESES[+ym.slice(5)-1]}</div><div class="lc-val">${llM}</div>
+      <div class="lc-lbl">Llamados · ${MESES[+ym.slice(5)-1]}${S.sup ? ' · equipo' : ''}</div><div class="lc-val">${llM}</div>
       <div class="lc-sub">${llP ? (llM > llP ? `<span class="up">▲</span> vs ${llP} el mes pasado` : llM < llP ? `<span class="down">▼</span> vs ${llP} el mes pasado` : 'igual que el mes pasado') : 'sin datos del mes pasado'}</div></div>
     <div class="live-card" onclick="goView('llamados');llTab('resumen')"><div class="lc-ico" style="background:var(--danger-lt)">🚨</div>
       <div class="lc-lbl">En alerta (3 o más)</div><div class="lc-val" style="${al.length?'color:#c0392b':''}">${al.length}</div>
